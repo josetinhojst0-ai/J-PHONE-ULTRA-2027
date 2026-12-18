@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>J-PHONE ULTRA 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#190a2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="J-OS: interface de telemóvel com ecrã de bloqueio, ícones estilo iPhone, câmara, calculadora, notas, jogos e fundos originais. Marca J-PHONE ULTRA 2027.">
+<style>
+:root{--ac:#ff6f91;--tx:#fff;--card:rgba(255,255,255,.14);--cy:#00e5ff;--vi:#7c4dff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#tel{position:fixed;inset:0;overflow:hidden;background-size:cover;background-position:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ec{position:absolute;inset:0;display:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ec.on{display:flex;flex-direction:column}
+.claro{--tx:#071330;--card:rgba(255,255,255,.6)}
+#boot{background:#000;align-items:center;justify-content:center}
+#boot h1{font-size:13vw;color:var(--cy);letter-spacing:1px}
+#boot p{color:#b388ff;font-weight:700;margin-top:6px}
+#bar{width:50%;height:6px;border:1px solid #10234d;margin-top:30px;border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--cy);transition:width 3.2s linear}.wt{font-size:5.5vw;letter-spacing:4px;color:#fff;opacity:0;animation:fi 1s .2s forwards}#boot h1{opacity:0;animation:fi 1s .9s forwards;text-shadow:0 0 30px var(--cy)}#boot p{opacity:0;animation:fi 1s 1.5s forwards}@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rel{text-align:center;margin-top:12vh}
+.rel small{display:block;font-size:4.6vw}
+.rel b{font-size:23vw;line-height:1;font-weight:800;display:block}
+#aviso{margin:auto 5% 4vh;background:var(--card);padding:5vw;border-radius:18px;text-align:center}
+#dica{text-align:center;padding:4vh;font-size:4.4vw}
+#dots{display:flex;gap:10px;justify-content:center;margin:12px 0}
+#dots i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.4;transition:.3s}
+#dots i.a{opacity:1}
+#pin{background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);align-items:center}
+#pin.claro,.claro #pin{background:rgba(255,255,255,.3)}
+#pt2{margin-top:9vh;font-size:5.2vw;font-weight:500}
+.pad{display:grid;grid-template-columns:repeat(3,21vw);gap:2.6vh 6.5vw;margin:auto 0 2vh}
+.pad button{width:21vw;height:21vw;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+.pad button:active{background:rgba(255,255,255,.6)}
+.pad b{font-size:9vw;font-weight:400}.pad small{font-size:2.6vw;letter-spacing:2px;font-weight:700;height:3vw;margin-top:.6vw}
+#rod{width:78%;display:flex;justify-content:flex-end;padding:0 0 5vh;font-size:4.6vw}
+#canc{padding:8px 4px}
+.bol{display:flex;gap:5vw;justify-content:center;margin-top:5vh}
+.bol i{width:3.6vw;height:3.6vw;border:1.5px solid var(--tx);border-radius:50%}
+.bol i.f{background:var(--tx)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#pag{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#pag::-webkit-scrollbar{display:none}
+.p{min-width:100%;scroll-snap-align:start;padding:0 4%}
+.grel{text-align:center;padding-top:5vh}
+.grel small{display:block;font-size:4.4vw}.grel b{font-size:21vw;font-weight:800;line-height:1.05}
+.grel em{display:block;font-style:normal;color:var(--ac);font-weight:700;font-size:4.2vw;margin:4px 0 14px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.ap{text-align:center;font-size:3.3vw;cursor:pointer}
+.ic{width:100%;aspect-ratio:1;border-radius:30%;display:flex;align-items:center;justify-content:center;font-size:8.5vw;font-weight:800;color:#fff;position:relative;overflow:hidden;transition:transform .12s;background:radial-gradient(circle at 50% 135%,var(--c) 0,transparent 68%),linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 22px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 0 14px var(--c),0 2px 4px rgba(0,0,0,.35)}
+.ic::after{content:"";position:absolute;left:12%;right:12%;top:6%;height:16%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.5),transparent)}
+.ap:active .ic{transform:scale(.9)}
+.ap>span{display:block;margin-top:9px;white-space:nowrap}
+#dock{margin:0 3%;background:var(--card);border-radius:7vw;padding:3vw}
+#dock .g{gap:8px}#dock .ap>span{display:none}
+#pie{text-align:center;font-weight:800;font-size:3.6vw;padding:8px 0}
+.cartao{background:var(--card);border-radius:6vw;padding:4vw;margin-top:4vh;text-align:center;line-height:1.8}.p{overflow-y:auto;scrollbar-width:none}.pal{margin:12px 0}.pal i{width:10vw;height:10vw}
+.cartao h2{color:var(--cy)}
+.pal{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.pal i{width:13vw;height:13vw;border-radius:50%;border:1px solid #888}
+#app{background:var(--bg,#12082a);transform:scale(.3);opacity:0;transition:.25s;transform-origin:var(--ox,50%) var(--oy,50%);z-index:5}
+#app.on{transform:none;opacity:1}
+.top{display:flex;align-items:center;padding:12px 14px;gap:10px;font-weight:700;font-size:5vw}
+.top button{border:0;background:var(--card);color:var(--tx);border-radius:14px;padding:8px 14px;font-size:4.4vw}
+.cor{flex:1;overflow:auto;padding:14px}
+.cor button.b,.cor .b{border:0;border-radius:14px;padding:14px;background:var(--card);color:var(--tx);font-size:4.4vw;margin:4px 0}
+input,textarea{width:100%;border:0;border-radius:12px;padding:12px;font-size:4.4vw;background:var(--card);color:var(--tx);user-select:text;margin:4px 0}
+textarea{height:55vh}
+.lin{display:flex;justify-content:space-between;background:var(--card);padding:14px;border-radius:12px;margin:4px 0}
+.red *{transition:none!important;animation:none!important}.neg{font-weight:700}
+.cor{font-size:calc(4.4vw*var(--fs,1))}.row{font-size:calc(4.3vw*var(--fs,1))!important}
+.seg button{margin:0!important;padding:6px 10px!important;font-size:3.6vw!important}
+.grp,.lin,.cartao,#aviso,#dock,.cor button.b,.calc button,input,textarea,.top button,.pill{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18)}
+#app{-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+.pill{margin:6px 22% 8px;padding:9px;border-radius:20px;background:var(--card);text-align:center;font-size:3.8vw}.pill span{margin:0!important}
+#cc{position:absolute;inset:0;z-index:9;color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 4vw 20px;background:rgba(6,2,20,.55);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);transform:translateY(-105%);transition:transform .32s;display:flex;flex-direction:column;gap:14px;overflow:auto}
+#cc.on{transform:none}.ccg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cct{aspect-ratio:1.15;border-radius:7vw;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:3.4vw;border:1px solid rgba(255,255,255,.2)}
+.cct i{font-style:normal;font-size:8vw}.cct.on{background:var(--ac);color:#fff}
+.inapp #home{visibility:hidden}
+.ic{text-shadow:none!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif}.ic .gl{font-size:8.2vw;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));display:flex}.ic .gl svg{width:1em;height:1em}
+.cor,.top{text-shadow:0 1px 8px rgba(0,0,0,.4)}.claro .cor,.claro .top{text-shadow:none}#cc{background:rgba(6,2,20,.3)}
+@media (max-height:760px){.grel{padding-top:1.5vh}.grel b{font-size:min(21vw,13vh)}.grel em{margin:2px 0 8px}#pie{display:none}.g{gap:8px 6px;padding:0 6vw}.ap>span{margin-top:4px;font-size:3vw}.pill{margin:2px 22%}#dock{padding:2vw}}
+@media (min-aspect-ratio:3/4){.p .g{max-width:70vh;margin:0 auto}.grel b{font-size:min(21vw,14vh)}#dock .g{max-width:70vh;margin:0 auto}}
+select{width:100%;border:0;border-radius:12px;padding:12px;font-size:4.4vw;background:var(--card);color:var(--tx);margin:4px 0}option{color:#000}
+.row .si{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;font-size:5.2vw}.row .si svg{width:1em;height:1em}
+#toast{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:5%;right:5%;z-index:20;background:rgba(20,10,40,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:5vw;padding:3.5vw;color:#fff;transform:translateY(-160%);transition:.4s;text-align:center;font-size:3.8vw}#toast.on{transform:none}
+.grp{background:var(--card);border-radius:16px;margin:14px 0;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #ffffff14;font-size:4.3vw}
+.row .si{width:9vw;height:9vw;border-radius:2.4vw;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4.6vw;flex:none}
+.row .v{margin-left:auto;opacity:.6}.row b{opacity:.5}.row .v+b{margin-left:0}
+.grp .lin{background:none;border-radius:0;margin:0;border-bottom:1px solid #ffffff14}
+.sw{width:13vw;height:7.8vw;border-radius:4vw;background:#8e8e93;position:relative;margin-left:auto;flex:none;transition:.2s}
+.sw.on{background:#34c759}.sw i{position:absolute;top:.5vw;left:.5vw;width:6.8vw;height:6.8vw;border-radius:50%;background:#fff;transition:.2s}.sw.on i{left:5.7vw}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal b.h{background:var(--ac);border-radius:50%;color:#fff}
+.cal b{padding:8px 0;font-weight:500}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc button{padding:5vw 0;border:0;border-radius:16px;background:var(--card);color:var(--tx);font-size:6vw}
+#vis{font-size:11vw;text-align:right;padding:14px;overflow:hidden}
+.wp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.wp div{height:34vh;border-radius:5vw;background-size:cover;display:flex;align-items:flex-end;justify-content:center;padding:10px;font-weight:700}
+video,#foto{width:100%;border-radius:16px;background:#000;max-height:60vh}
+#alvo{position:relative;height:60vh;background:var(--card);border-radius:16px;overflow:hidden}
+#alvo i{position:absolute;width:80px;height:80px;border-radius:50%;background:var(--ac);border:20px solid #fff}
+</style>
+</head>
+<body>
+<div id="tel">
+ <div class="ec on" id="boot"><h2 class="wt">WELCOME TO</h2><h1>J-Phone</h1><p>ULTRA 2027</p><div id="bar"><i></i></div></div>
+ <div class="ec" id="lock"><div class="rel"><small id="ld"></small><b id="lh"></b></div><div id="aviso"></div><div id="dica">Toque para desbloquear</div></div>
+ <div class="ec" id="pin"><div id="pt2">Digite o código</div><div class="bol" id="bol"></div><div class="pad" id="pad"></div><div id="rod"><span id="canc">Cancelar</span></div></div>
+ <div class="ec" id="home"><div id="pag">
+   <div class="p"><div class="grel"><small id="hd"></small><b id="hh"></b><em>J-PHONE ULTRA 2027</em></div><div class="g" id="g1"></div></div>
+   <div class="p"><div class="cartao"><h2>J-PHONE ULTRA 2027</h2>Sistema J-OS • motor J-CORE<br>12 GB RAM • 128 GB<br>Câmara 200 MP • AMOLED<br>5500 mAh • 5G • carga rápida<br>Impressão digital + rosto<br>Fundador: Josetinho (JST)</div>
+   <div class="pal"><i style="background:#071a45"></i><i style="background:#00e5ff"></i><i style="background:#7c4dff"></i><i style="background:#000"></i><i style="background:#fff"></i></div>
+   <div class="g" id="g2"></div></div>
+   <div class="p"><h3 id="g4t" style="text-align:center;padding:5vh 0 2vh"></h3><div class="g" id="g4"></div></div>
+   <div class="p"><h3 id="g3t" style="text-align:center;padding:5vh 0 2vh"></h3><div class="g" id="g3"></div><p id="g3v" style="text-align:center;opacity:.7;margin-top:6vh"></p></div></div>
+  <div class="ap pill" data-a="busca"><span>🔍 Pesquisar</span></div><div id="dots"><i class="a"></i><i></i><i></i><i></i></div><div id="dock"><div class="g" id="gd"></div></div><div id="pie">J-PHONE ULTRA 2027 • JST</div></div>
+ <div class="ec" id="app"><div class="top"><button id="vt">‹ Voltar</button><span id="tt"></span></div><div class="cor" id="co"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),RC={n:0},S=(()=>{for(const k of["jos","josbk"]){try{const o=JSON.parse(localStorage.getItem(k));if(o&&typeof o=="object"){if(k=="josbk")RC.n=1;return o}}catch(e){}}return{}})();
+Object.assign(S,{pin:"1234",fundo:"aurora",notas:"",cont:[],msgs:[],rec:0,lang:"pt",ia:true,tr:70,log:[],inst:[],links:[],tally:0,aviao:false,wifi:true,bt:false,hot:false,dnd:false,poup:false,pill:true,rod:true,apar:"auto",fs:100,wake:false,red:false,neg:false,nome:"J-PHONE ULTRA 2027",dono:"Josetinho (JST)",vol:80,todo:[],vib:true,som:false,br:100,h24:true,nt:true,...S});
+const gravar=()=>{try{localStorage.setItem("jos",JSON.stringify(S))}catch(e){}},vib=()=>{if(S.dnd)return;if(S.vib!==false&&navigator.vibrate)navigator.vibrate(12);if(S.som)beep(1,1)};
+const svg=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+const mont=(c,y)=>`<polygon fill="${c}" points="0,1000 0,${y} 150,${y-170} 300,${y-40} 470,${y-230} 640,${y-50} 800,${y-150} 1000,${y} 1000,1000"/>`;
+const WP={
+aurora:{n:"Aurora",ac:"#ff6f91",bg:"radial-gradient(circle at 90% 8%,#ff6f9155 0,transparent 22%),radial-gradient(circle at 8% 58%,#7c4dff66 0,transparent 30%),radial-gradient(circle at 75% 92%,#ffb19955 0,transparent 30%),linear-gradient(#190a2e,#c2475a)"},
+oceano:{n:"Oceano",ac:"#00e5ff",bg:"radial-gradient(circle at 86% 7%,#c8f7ff 0,#c8f7ff 5%,transparent 5.3%),"+svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path fill="#0e6e8c" d="M0 560Q250 480 500 560T1000 560V1000H0z"/><path fill="#0a5878" d="M0 660Q250 590 500 670T1000 650V1000H0z"/><path fill="#073f5e" d="M0 770Q250 700 500 780T1000 760V1000H0z"/><path fill="#052c47" d="M0 880Q250 820 500 890T1000 880V1000H0z"/></svg>')+" center/100% 100%,linear-gradient(#03162f,#0b7a9c)"},
+neon:{n:"Neon",ac:"#d500f9",bg:"radial-gradient(circle at 50% 42%,#ff2d95 0,#ff2d95 26%,transparent 26.3%),"+svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><rect y="500" width="1000" height="500" fill="#07000f"/><g stroke="#00e5ff" stroke-width="2">'+[-8,-6,-4,-2,0,2,4,6,8].map(i=>`<line x1="500" y1="500" x2="${500+i*160}" y2="1000"/>`).join("")+'</g><g stroke="#d500f9" stroke-width="2">'+[1,2,3,4,5,6,7].map(k=>`<line x1="0" x2="1000" y1="${500+500*(k/7)**2}" y2="${500+500*(k/7)**2}"/>`).join("")+'</g></svg>')+" center/100% 100%,linear-gradient(#07000f,#2a0a4a)"},
+galaxia:{n:"Galáxia",ac:"#b388ff",bg:"radial-gradient(circle at 70% 22%,#ffb74d 0,#ffb74d 9%,transparent 9.3%),radial-gradient(ellipse at 30% 30%,#5e35b188,transparent 40%),radial-gradient(ellipse at 75% 60%,#00acc188,transparent 35%),radial-gradient(ellipse at 40% 85%,#d81b6088,transparent 35%),"+svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'+Array.from({length:90},(_,i)=>`<circle cx="${(i*379)%1000}" cy="${(i*613)%1000}" r="${1+i%3}" fill="#fff"/>`).join("")+'</svg>')+" center/100% 100%,linear-gradient(#05010f,#2a0a5e)"},
+montanha:{n:"Montanha",ac:"#ffb74d",bg:"radial-gradient(circle at 50% 36%,#ffe0b2 0,#ffe0b2 13%,transparent 13.3%),"+svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">'+mont("#6a3b8c",620)+mont("#4a2570",730)+mont("#2e1450",830)+mont("#1a0a30",930)+'</svg>')+" center/100% 100%,linear-gradient(#2a1450,#ff8a5c)"},
+claro:{n:"Claro",ac:"#5b2bd6",claro:1,bg:"radial-gradient(circle at 85% 15%,#b388ff77,transparent 30%),radial-gradient(circle at 15% 85%,#80deea77,transparent 35%),linear-gradient(#f2f5ff,#b9c8ff)"}};
+function tema(){const w=WP[S.fundo]||WP.aurora,cl=S.apar=="claro"||(S.apar!="escuro"&&!!w.claro);$("#tel").style.background=w.bg;$("#tel").classList.toggle("claro",cl);$("#tel").style.setProperty("--ac",w.ac);$("#app").style.setProperty("--bg",cl?"rgba(255,255,255,.55)":"rgba(12,6,32,.55)")}
+let DIAS,MES;
+function relogio(){const d=new Date(),en=S.lang=="en";let h=d.getHours();const mi=String(d.getMinutes()).padStart(2,"0");h=S.h24===false?(h%12||12):String(h).padStart(2,"0");const hh=h+":"+mi,t=en?`${DIAS[d.getDay()]}, ${MES[d.getMonth()]} ${d.getDate()}`:`${DIAS[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}`;["ld","hd"].forEach(i=>$("#"+i).textContent=t);["lh","hh"].forEach(i=>$("#"+i).textContent=hh)}
+setInterval(()=>DIAS&&relogio(),1000);
+const ver=id=>{document.querySelectorAll("#tel>.ec:not(#app)").forEach(e=>e.classList.toggle("on",e.id==id))};
+// ---- arranque e bloqueio ----
+tema();requestAnimationFrame(()=>$("#bar i").style.width="100%");
+setTimeout(()=>{ver("lock");aviso()},3500);
+function aviso(){const a=$("#aviso");a.style.display=S.nt===false||S.dnd?"none":"";a.textContent=S.msgs.length?_("Última mensagem: ","Last message: ")+S.msgs[S.msgs.length-1]:_("Sem avisos novos","No new notifications")}
+$("#lock").onclick=()=>{vib();pinReset();ver("pin")};
+let dig="",falhas=0,ate=0;
+function pinReset(){dig="";bol()}
+function bol(){rot();$("#bol").innerHTML=Array.from({length:S.pin.length},(_,i)=>`<i class="${i<dig.length?"f":""}"></i>`).join("")}
+const LET={2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"};
+$("#pad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,""].map(k=>k===""?"<span></span>":`<button data-k="${k}"><b>${k}</b><small>${LET[k]||""}</small></button>`).join("");
+function rot(){$("#canc").textContent=dig.length?_("Apagar","Delete"):_("Cancelar","Cancel")}
+$("#canc").onclick=()=>{vib();if(dig.length){dig=dig.slice(0,-1);bol()}else ver("lock")};
+$("#pad").onclick=e=>{const t=e.target.closest("[data-k]");if(!t)return;const k=t.dataset.k;vib();
+ if(Date.now()<ate)return;
+ dig=(dig+k).slice(0,S.pin.length);bol();
+ if(dig.length==S.pin.length){if(dig==S.pin){falhas=0;abrirHome()}else{$("#bol").classList.add("shake");navigator.vibrate&&navigator.vibrate(200);setTimeout(()=>{$("#bol").classList.remove("shake");pinReset()},350);if(++falhas>=3){falhas=0;ate=Date.now()+30000;$("#pt2").textContent="Bloqueado durante 30 segundos";setTimeout(()=>$("#pt2").textContent="Digite o código",30000)}}}};
+// ---- home ----
+const A1=[["Calculadora","#ff9500","+−","calc"],["Agenda","#e0383e","31","agenda"],["Cronómetro","#0a84ff","◷","crono"],["J-PHONE","#10234d","J","jphone"],
+["Câmara","#6e6e73","◉","camara"],["Fundos","#30b456","▲","fundos"],["Bloquear","#5e5ce6","<svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='5' y='11' width='14' height='9' rx='2.5' fill='#fff'/><path d='M8 11V8a4 4 0 018 0v3'/></svg>","bloq"],["Definições","#8e8e93","⚙","def"],
+["Bateria","#43a047","▮","bat"],["Espaço","#00bfa5","▤","esp"],["Lanterna","#fdd835","☀","lant"],["Jogos","#ff2d95","▶","jogos"],["J-STORE","#00b0ff","⇩","loja"]];
+const DK=[["Contactos","#0097a7","@","cont"],["Navegador","#000","◎","nav"],["Notas","#d4a017","☰","notas"],["Mensagens","#34c759","✉","msgs"]];
+const ico=a=>`<div class="ap" data-a="${a[3]}"><div class="ic" style="--c:${a[1]}"><span class="gl">${GL[a[3]]||a[2]}</span></div><span>${nm(a[3])||a[0]}</span></div>`;
+
+$("#g2").innerHTML="";
+$("#home").onclick=e=>{const a=e.target.closest(".ap");if(a){vib();abrir(a.dataset.a,a)}};
+$("#pag").onscroll=()=>{const i=Math.round($("#pag").scrollLeft/$("#pag").clientWidth);document.querySelectorAll("#dots i").forEach((d,k)=>d.classList.toggle("a",k==i))};
+function abrirHome(){ver("home");tema()}
+// ---- apps ----
+const el=$("#app"),co=$("#co");let fim=null;
+function abrir(id,a){if(id=="bloq"){aviso();ver("lock");return}
+ if(/^lk\d+$/.test(id)){const l=S.links[+id.slice(2)];if(l)(window.open(l.u,"_blank")||(location.href=l.u));return}
+ const r=a.getBoundingClientRect();el.style.setProperty("--ox",r.x+r.width/2+"px");el.style.setProperty("--oy",r.y+r.height/2+"px");
+ const ap=APPS[id];sub=0;$("#tt").textContent=nm(id)||ap.t;co.innerHTML="";co.onclick=null;el.classList.add("on");$("#tel").classList.add("inapp");fim=null;ap.f(co);requestAnimationFrame(()=>el.style.cssText+=";");setTimeout(()=>{},0);el.style.opacity=1}
+$("#vt").onclick=()=>{if(sub){sub=0;if(fim)fim();fim=null;$("#tt").textContent=_("Definições","Settings");co.innerHTML="";co.onclick=null;co.style.background="";APPS.def.f(co);return}if(fim)fim();fim=null;el.classList.remove("on");$("#tel").classList.remove("inapp");el.style.opacity=0};
+const lin=(a,b)=>`<div class="lin"><span>${a}</span><b>${b}</b></div>`;
+const APPS={
+calc:{t:"Calculadora",f(c){c.innerHTML='<div id="vis">0</div><div class="calc">'+["C","(",")","/",7,8,9,"*",4,5,6,"-",1,2,3,"+",0,".","⌫","="].map(k=>`<button>${k}</button>`).join("")+"</div>";let e="";
+ c.onclick=ev=>{const k=ev.target.textContent;if(ev.target.tagName!="BUTTON")return;if(k=="C")e="";else if(k=="⌫")e=e.slice(0,-1);else if(k=="="){try{if(/[^0-9+\-*/().]/.test(e))throw 0;e=String(+Function('"use strict";return('+e+")")().toFixed(10))}catch(x){e="Erro"}}else e=(e=="Erro"?"":e)+k;$("#vis").textContent=e||"0"}}},
+agenda:{t:"Agenda",f(c){const d=new Date(),n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),p=new Date(d.getFullYear(),d.getMonth(),1).getDay();
+ c.innerHTML=`<h2 style="text-align:center;margin-bottom:12px">${MES[d.getMonth()]} ${d.getFullYear()}</h2><div class="cal">`+"DSTQQSS".split("").map(x=>`<b>${x}</b>`).join("")+"<b></b>".repeat(p)+Array.from({length:n},(_,i)=>`<b class="${i+1==d.getDate()?"h":""}">${i+1}</b>`).join("")+"</div>"}},
+crono:{t:"Cronómetro",f(c){let t0=0,acc=0,id=0;c.innerHTML='<div id="vis" style="text-align:center;margin:12vh 0">0.0 s</div><button class="b" id="cs" style="width:100%">Iniciar</button><button class="b" id="cr" style="width:100%">Repor</button>';
+ const m=()=>$("#vis").textContent=((acc+(t0?Date.now()-t0:0))/1000).toFixed(1)+" s";
+ $("#cs").onclick=()=>{if(t0){acc+=Date.now()-t0;t0=0;clearInterval(id);$("#cs").textContent="Iniciar"}else{t0=Date.now();id=setInterval(m,100);$("#cs").textContent="Parar"}};
+ $("#cr").onclick=()=>{acc=0;t0=Date.now()*0;clearInterval(id);$("#cs").textContent="Iniciar";m()};fim=()=>clearInterval(id)}},
+jphone:{t:"Sobre o J-PHONE",f(c){c.innerHTML=lin("Sistema","J-OS 2.0 • J-CORE")+lin("RAM / Armazenamento","12 GB / 128 GB")+lin("Câmara traseira","200 MP")+lin("Ecrã","AMOLED")+lin("Bateria","5.500 mAh")+lin("Rede","5G, carga rápida")+lin("Segurança","Digital + rosto")+lin("Fundador","Josetinho (JST)")+lin("Este aparelho",navigator.platform||"—")}},
+camara:{t:"Câmara",f(c){c.innerHTML='<video id="v" autoplay playsinline muted></video><button class="b" id="sh" style="width:100%">Tirar foto</button><img id="foto" hidden>';let st;
+ navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(s=>{st=s;$("#v").srcObject=s}).catch(()=>c.insertAdjacentHTML("afterbegin","<p>Permita o acesso à câmara.</p>")):c.insertAdjacentHTML("afterbegin","<p>Câmara indisponível aqui.</p>");
+ $("#sh").onclick=()=>{const v=$("#v");if(!v.videoWidth)return;const k=document.createElement("canvas");k.width=v.videoWidth;k.height=v.videoHeight;k.getContext("2d").drawImage(v,0,0);$("#foto").src=k.toDataURL("image/jpeg",.9);{const q=document.createElement("canvas");q.width=Math.min(720,k.width);q.height=q.width*k.height/k.width;q.getContext("2d").drawImage(k,0,0,q.width,q.height);const F=getF();F.push(q.toDataURL("image/jpeg",.6));setF(F.slice(-12))}$("#foto").hidden=false;vib()};fim=()=>st&&st.getTracks().forEach(t=>t.stop())}},
+fundos:{t:"Fundos e temas",f(c){c.innerHTML='<div class="wp">'+Object.keys(WP).map(k=>`<div data-w="${k}" style="background:${WP[k].bg}${S.fundo==k?";outline:4px solid var(--ac)":""}"><span style="background:#0008;color:#fff;padding:4px 10px;border-radius:10px">${WP[k].n}</span></div>`).join("")+"</div>";
+ c.onclick=e=>{const w=e.target.closest("[data-w]");if(w){S.fundo=w.dataset.w;gravar();tema();APPS.fundos.f(c)}}}},
+def:{t:"Definições",f(c){c.innerHTML=["Fundos e temas|fundos","PIN e segurança|pin","Armazenamento|esp","Bateria|bat","Sobre o J-PHONE|jphone","Repor dados|rep"].map(x=>{const[a,b]=x.split("|");return`<div class="lin" data-d="${b}"><span>${a}</span><b>›</b></div>`}).join("");
+ c.onclick=e=>{const d=e.target.closest("[data-d]");if(!d)return;const k=d.dataset.d;if(k=="pin"){const n=prompt("Novo PIN (4 números):");if(n&&/^\d{4}$/.test(n)){S.pin=n;gravar();alert("PIN guardado.")}else if(n)alert("Use 4 números.")}
+ else if(k=="rep"){if(confirm("Apagar todos os dados?")){localStorage.removeItem("jos");location.reload()}}else{$("#tt").textContent=APPS[k].t;co.innerHTML="";co.onclick=null;APPS[k].f(co)}}}},
+bat:{t:"Bateria",f(c){c.innerHTML="<p>A ler…</p>";navigator.getBattery?navigator.getBattery().then(b=>c.innerHTML=lin("Carga",Math.round(b.level*100)+"%")+lin("A carregar",b.charging?"Sim":"Não")):c.innerHTML="<p>Este navegador não permite ler a bateria.</p>"}},
+esp:{t:"Espaço",f(c){navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(s=>{const g=x=>(x/1073741824).toFixed(2)+" GB";c.innerHTML=lin("Usado pelo J-OS",((s.usage||0)/1048576).toFixed(2)+" MB")+lin("Disponível",g(s.quota||0))}):c.innerHTML="<p>Indisponível.</p>"}},
+lant:{t:"Lanterna",f(c){c.style.background="#fff";c.innerHTML='<p style="color:#999;text-align:center">Ecrã branco (não liga a luz do flash)</p>';fim=()=>c.style.background=""}},
+nav:{t:"Navegador",f(c){c.innerHTML='<input id="q" placeholder="Pesquisar ou escrever um site"><button class="b" id="go" style="width:100%">Ir</button>';$("#go").onclick=()=>{const q=$("#q").value.trim();if(q)location.href=/^https?:\/\//.test(q)?q:/^[\w-]+\.[\w.-]+$/.test(q)?"https://"+q:"https://www.google.com/search?q="+encodeURIComponent(q)}}},
+notas:{t:"Notas",f(c){c.innerHTML="<textarea id='nt' placeholder='Escreva aqui…'></textarea>";$("#nt").value=S.notas;$("#nt").oninput=e=>{S.notas=e.target.value;gravar()}}},
+cont:{t:"Contactos",f(c){const m=()=>{c.innerHTML='<input id="cn" placeholder="Nome"><input id="cm" placeholder="Número" inputmode="tel"><button class="b" id="ca" style="width:100%">Guardar</button>'+S.cont.map(x=>`<a class="lin" style="color:inherit;text-decoration:none" href="tel:${x.m}"><span>${x.n}</span><b>${x.m}</b></a>`).join("");
+ $("#ca").onclick=()=>{const n=$("#cn").value.trim(),t=$("#cm").value.trim();if(n&&t){S.cont.push({n,m:t});gravar();m()}}};m()}},
+msgs:{t:"Mensagens",f(c){const m=()=>{c.innerHTML=S.msgs.slice(-30).map(x=>`<div class="lin"><span>${x.replace(/</g,"&lt;")}</span></div>`).join("")+'<input id="mi" placeholder="Escrever mensagem"><button class="b" id="me" style="width:100%">Enviar</button>';
+ $("#me").onclick=()=>{const v=$("#mi").value.trim();if(v){S.msgs.push(new Date().toTimeString().slice(0,5)+"  "+v);S.msgs=S.msgs.slice(-50);gravar();m()}}};m()}},
+jogos:{t:"Jogos",f(c){c.innerHTML=`<p style="margin-bottom:8px">Recorde: <b id="rc">${S.rec}</b> • <b id="pt">Pontos: 0</b> • <b id="tm">15</b> s</p><div id="alvo"></div><button class="b" id="jg" style="width:100%">Começar</button>`;let p=0,t=15,id=0,on=0;
+ const nv=()=>{const a=$("#alvo");a.innerHTML="<i></i>";const i=a.firstChild;i.style.left=Math.random()*(a.clientWidth-80)+"px";i.style.top=Math.random()*(a.clientHeight-80)+"px";i.onpointerdown=()=>{if(on){p++;$("#pt").textContent="Pontos: "+p;vib();nv()}}};
+ $("#jg").onclick=()=>{p=0;t=15;on=1;$("#pt").textContent="Pontos: 0";nv();clearInterval(id);id=setInterval(()=>{$("#tm").textContent=--t;if(t<=0){clearInterval(id);on=0;$("#alvo").innerHTML="<h1 style='text-align:center;margin-top:20vh'>Fim! "+p+"</h1>";if(p>S.rec){S.rec=p;gravar();$("#rc").textContent=p}}},1000)};fim=()=>clearInterval(id)}}};
+
+let sub=0;const _=(p,e)=>S.lang=="en"?e:p;
+const NM={calc:["Calculadora","Calculator"],agenda:["Agenda","Calendar"],crono:["Cronómetro","Stopwatch"],jphone:["J-PHONE","J-PHONE"],camara:["Câmara","Camera"],fundos:["Fundos","Wallpapers"],bloq:["Bloquear","Lock"],def:["Definições","Settings"],bat:["Bateria","Battery"],esp:["Espaço","Storage"],lant:["Lanterna","Flashlight"],jogos:["Jogos","Games"],cont:["Contactos","Contacts"],nav:["Navegador","Browser"],notas:["Notas","Notes"],msgs:["Mensagens","Messages"]};
+const nm=id=>NM[id]?NM[id][S.lang=="en"?1:0]:"";
+const grp=a=>`<div class="grp">${a.join("")}</div>`;
+const ROW=(c,i,l,v,k)=>`<div class="row" data-g="${k}"><div class="si" style="background:${c}">${SI[k]||i}</div><span>${l}</span><span class="v">${v||""}</span><b>›</b></div>`;
+const R2=(l,x)=>`<div class="row"><span>${l}</span>${x}</div>`,SW=(k,on)=>`<div class="sw ${on?"on":""}" data-t="${k}"><i></i></div>`;
+const tg=c=>{c.onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;const k=t.dataset.t;S[k]=!S[k];gravar();t.classList.toggle("on",S[k]);vib();relogio();if(k=="wake")wake();if(k=="pill"||k=="rod")aplicar();aplicarFs();aplicarBr();tema();aviso()}};
+const card=(g,l)=>`<div class="grp" style="padding:16px"><div style="font-size:8vw;font-weight:800">${g}</div><small style="opacity:.6">${l}</small>`;
+const PT={
+rede:{t:()=>_("Rede","Network"),f(c){const n=navigator.connection||{};c.innerHTML=grp([lin(_("Estado","Status"),navigator.onLine?_("Ligado","Online"):_("Sem ligação","Offline")),lin(_("Tipo actual","Current type"),(n.effectiveType||"—").toUpperCase()),lin(_("Rede do J-PHONE","J-PHONE network"),"5G")])}},
+bat2:{t:()=>_("Bateria","Battery"),f(c){APPS.bat.f(c)}},
+tela:{t:()=>_("Ecrã e brilho","Display & brightness"),f(c){c.innerHTML=grp([`<div class="row"><span>${_("Brilho","Brightness")}</span><input type="range" min="30" max="100" value="${S.br}" id="br" style="margin-left:auto;width:55%;padding:0;background:none"></div>`,lin(_("Tipo de ecrã","Display type"),"AMOLED")]);$("#br").oninput=e=>{S.br=+e.target.value;gravar();aplicarBr()}}},
+fundos:{t:()=>_("Fundo de ecrã","Wallpaper"),f(c){APPS.fundos.f(c)}},
+som:{t:()=>_("Som e vibração","Sound & haptics"),f(c){c.innerHTML=grp([R2(_("Vibração","Vibration"),SW("vib",S.vib)),R2(_("Sons de toque","Tap sounds"),SW("som",S.som))]);tg(c)}},
+notif:{t:()=>_("Notificações","Notifications"),f(c){c.innerHTML=grp([R2(_("Mostrar no ecrã de bloqueio","Show on lock screen"),SW("nt",S.nt))]);c.onclick=e=>{const t=e.target.closest("[data-t]");if(t){S.nt=!S.nt;gravar();t.classList.toggle("on",S.nt);aviso()}}}},
+idioma:{t:()=>_("Idioma","Language"),f(c){const m=()=>{c.innerHTML=grp([["pt","Português"],["en","English"]].map(([k,n])=>`<div class="row" data-l="${k}"><span>${n}</span><b style="margin-left:auto;opacity:1;color:var(--ac)">${S.lang==k?"✓":""}</b></div>`))};m();c.onclick=e=>{const r=e.target.closest("[data-l]");if(r){S.lang=r.dataset.l;gravar();aplicar();$("#tt").textContent=PT.idioma.t();m()}}}},
+hora:{t:()=>_("Data e hora","Date & time"),f(c){const d=new Date();c.innerHTML=grp([lin(_("Data","Date"),d.toLocaleDateString(S.lang=="en"?"en-GB":"pt-PT")),lin(_("Hora","Time"),d.toTimeString().slice(0,5)),lin(_("Fuso horário","Time zone"),Intl.DateTimeFormat().resolvedOptions().timeZone),R2(_("Relógio de 24 horas","24-hour clock"),SW("h24",S.h24))]);tg(c)}},
+seg:{t:()=>_("PIN e segurança","Passcode & security"),f(c){c.innerHTML=grp([lin(_("Bloqueio","Lock"),_("PIN de 4 números","4-digit passcode")),lin(_("Tentativas erradas","Wrong attempts"),_("3 = bloqueio de 30 s","3 = 30 s lock"))])+`<p style="margin:12px 4px">${_("Novo PIN","New passcode")}</p><input id="np" type="tel" maxlength="4" placeholder="••••"><button class="b" id="ns" style="width:100%">${_("Guardar PIN","Save passcode")}</button><p id="nm" style="text-align:center;margin-top:8px"></p>`;$("#ns").onclick=()=>{const v=$("#np").value;if(/^\d{4}$/.test(v)){S.pin=v;gravar();$("#nm").textContent=_("PIN guardado.","Passcode saved.")}else $("#nm").textContent=_("Use 4 números.","Use 4 digits.")}}},
+arm:{t:()=>_("Armazenamento","Storage"),f(c){const q=navigator.storage&&navigator.storage.estimate?navigator.storage.estimate():Promise.resolve({usage:0});q.then(s=>{const u=(s.usage||0)/1073741824,p=Math.max(u/128*100,.8);c.innerHTML=card("128 GB",_("Capacidade do J-PHONE ULTRA 2027","J-PHONE ULTRA 2027 capacity"))+`<div style="height:14px;border-radius:7px;background:#ffffff22;margin-top:14px;overflow:hidden"><div style="width:${p}%;height:100%;background:var(--ac)"></div></div></div>`+grp([lin(_("Usado pelo J-OS","Used by J-OS"),(u*1024).toFixed(2)+" MB"),lin(_("Livre","Free"),(128-u).toFixed(2)+" GB")])})}},
+ram:{t:()=>_("Memória RAM","Memory"),f(c){const m=performance.memory;c.innerHTML=card("12 GB",_("Memória do J-PHONE ULTRA 2027","J-PHONE ULTRA 2027 memory"))+"</div>"+grp([lin(_("Em uso pelo J-OS","Used by J-OS"),m?(m.usedJSHeapSize/1048576).toFixed(1)+" MB":"—")])}},
+sobre:{t:()=>_("Sobre o J-PHONE","About J-PHONE"),f(c){c.innerHTML=grp([lin(_("Nome","Name"),"J-PHONE ULTRA 2027"),lin(_("Sistema","System"),"J-OS 2.0 • J-CORE"),lin("RAM","12 GB"),lin(_("Armazenamento","Storage"),"128 GB"),lin(_("Câmara traseira","Rear camera"),"200 MP"),lin(_("Ecrã","Display"),"AMOLED"),lin(_("Bateria","Battery"),"5.500 mAh"),lin(_("Rede","Network"),"5G"),lin(_("Segurança","Security"),_("Digital + rosto","Fingerprint + face")),lin(_("Fundador","Founder"),"Josetinho (JST)")])}},
+upd:{t:()=>_("Actualização do sistema","System update"),f(c){c.innerHTML=grp([lin("J-OS","2.0")])+`<p style="text-align:center;margin-top:10px">${_("O seu J-PHONE está actualizado.","Your J-PHONE is up to date.")}</p>`}},
+rep:{t:()=>_("Repor dados","Erase all data"),f(c){c.innerHTML=`<p style="margin:10px 4px">${_("Isto apaga o PIN, notas, contactos e mensagens.","This erases passcode, notes, contacts and messages.")}</p><button class="b" id="rp" style="width:100%;background:#ff3b30;color:#fff">${_("Apagar tudo","Erase everything")}</button>`;let n=0;$("#rp").onclick=()=>{if(!n++)$("#rp").textContent=_("Toque outra vez para confirmar","Tap again to confirm");else{try{localStorage.removeItem("jos")}catch(e){}location.reload()}}}}};
+function go(k){sub=1;$("#tt").textContent=PT[k].t();co.innerHTML="";co.onclick=null;PT[k].f(co)}
+APPS.def={t:"Definições",f(c){sub=0;
+ c.innerHTML=`<div class="grp"><div class="row"><div class="si" style="background:var(--vi);font-size:6vw;width:13vw;height:13vw;border-radius:50%">J</div><div><b style="opacity:1">Josetinho (JST)</b><br><small style="opacity:.6">J-PHONE ULTRA 2027</small></div></div></div>`+
+ grp([ROW("#0a84ff","◉",_("Rede","Network"),"5G","rede"),ROW("#43a047","▮",_("Bateria","Battery"),"","bat2")])+
+ grp([ROW("#8e8e93","☀",_("Ecrã e brilho","Display & brightness"),"","tela"),ROW("#30b456","▲",_("Fundo de ecrã","Wallpaper"),WP[S.fundo].n,"fundos"),ROW("#ff375f","♪",_("Som e vibração","Sound & haptics"),"","som"),ROW("#ff3b30","!",_("Notificações","Notifications"),"","notif")])+
+ grp([ROW("#0a84ff","A",_("Idioma","Language"),S.lang=="en"?"English":"Português","idioma"),ROW("#ff9500","◷",_("Data e hora","Date & time"),"","hora"),ROW("#5e5ce6","◆",_("PIN e segurança","Passcode & security"),"","seg")])+
+ grp([ROW("#00bfa5","▤",_("Armazenamento","Storage"),"128 GB","arm"),ROW("#7c4dff","▦",_("Memória RAM","Memory"),"12 GB","ram"),ROW("#10234d","J",_("Sobre o J-PHONE","About J-PHONE"),"","sobre"),ROW("#8e8e93","↻",_("Actualização","Update"),"J-OS 2.0","upd")])+
+ grp([ROW("#ff3b30","✕",_("Repor dados","Erase all data"),"","rep")]);
+ c.onclick=e=>{const x=e.target.closest("[data-g]");if(x)go(x.dataset.g)}}};
+APPS.esp={t:"Armazenamento",f(c){PT.arm.f(c)}};
+function aplicarBr(){$("#tel").style.filter=`brightness(${(S.br||100)/100})`}
+function aplicar(){const en=S.lang=="en";
+ DIAS=en?"Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" "):"domingo segunda terça quarta quinta sexta sábado".split(" ");
+ MES=en?"January February March April May June July August September October November December".split(" "):"janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(" ");
+ $("#dica").textContent=_("Toque para desbloquear","Tap to unlock");$("#pt2").textContent=_("Digite o código","Enter passcode");$("#vt").textContent=_("‹ Voltar","‹ Back");
+ $("#g1").innerHTML=A1.map(ico).join("");$("#gd").innerHTML=DK.map(ico).join("");rot();aviso();relogio();aplicarBr()}
+// ===== Novas aplicações e definições completas =====
+let AC;function beep(n=1,c=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.4;o.frequency.value=c?1200:880;g.gain.value=(S.vol||80)/(c?900:300);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+(c?.03:.25))}}catch(e){}}
+const getF=()=>{try{return JSON.parse(localStorage.getItem("josf"))||[]}catch(e){return[]}},setF=F=>{try{localStorage.setItem("josf",JSON.stringify(F))}catch(e){F.shift();try{localStorage.setItem("josf",JSON.stringify(F))}catch(x){}}};
+let wl=null;async function wake(){try{if(S.wake&&navigator.wakeLock)wl=await navigator.wakeLock.request("screen");else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")wake()});
+function aplicarFs(){const t=$("#tel");t.style.setProperty("--fs",(S.fs||100)/100);t.classList.toggle("red",!!S.red);t.classList.toggle("neg",!!S.neg)}
+function aplicarBr(){$("#tel").style.filter=`brightness(${Math.min(S.br||100,S.poup?60:100)/100})`}
+const esc=x=>String(x).replace(/[<>&"]/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"})[m]);
+Object.assign(NM,{mundo:["Relógio","Clock"],tempo:["Tempo","Weather"],gal:["Galeria","Gallery"],grav:["Gravador","Recorder"],mus:["Música","Music"],lem:["Lembretes","Reminders"],mapas:["Mapas","Maps"]});
+const A2=[["Relógio","#ff9500","◔","mundo"],["Tempo","#0a84ff","☁","tempo"],["Galeria","#ff375f","▣","gal"],["Gravador","#ff3b30","●","grav"],["Música","#fc3c44","♫","mus"],["Lembretes","#ff9f0a","✓","lem"],["Mapas","#34c759","⌖","mapas"]];
+const posicao=()=>new Promise(o=>{const d=[-12.97,40.52,0];navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>o([p.coords.latitude,p.coords.longitude,1]),()=>o(d),{timeout:8000}):o(d)});
+Object.assign(APPS,{
+mundo:{t:"Relógio",f(c){const Z=[["Pemba","Africa/Maputo"],["Lisboa","Europe/Lisbon"],["Londres","Europe/London"],["São Paulo","America/Sao_Paulo"],["Nova Iorque","America/New_York"],["Tóquio","Asia/Tokyo"]];let id=0,tm=0,r=0;
+ c.innerHTML=`<div id="wz"></div><h3 style="margin:16px 4px 6px">${_("Temporizador","Timer")}</h3><input id="tmin" type="number" value="5" min="1"><div id="vis" style="text-align:center;font-size:12vw">0:00</div><button class="b" id="ti" style="width:100%">${_("Iniciar","Start")}</button>`;
+ const w=()=>{if($("#wz"))$("#wz").innerHTML=Z.map(z=>lin(z[0],new Date().toLocaleTimeString("pt-PT",{timeZone:z[1],hour:"2-digit",minute:"2-digit",hour12:S.h24===false}))).join("")};w();const iw=setInterval(w,1000);
+ $("#ti").onclick=()=>{clearInterval(id);r=Math.max(1,+$("#tmin").value||1)*60;const m=()=>{$("#vis").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")};m();id=setInterval(()=>{r--;m();if(r<=0){clearInterval(id);$("#vis").textContent=_("Terminou!","Time's up!");beep(3);navigator.vibrate&&navigator.vibrate([300,150,300])}},1000)};fim=()=>{clearInterval(id);clearInterval(iw)}}},
+tempo:{t:"Tempo",f(c){c.innerHTML="<p>…</p>";posicao().then(([la,lo,ok])=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3`).then(x=>x.json()).then(d=>{const k=d.current.weather_code,n=k==0?["☀",_("Céu limpo","Clear")]:k<4?["⛅",_("Algumas nuvens","Partly cloudy")]:k<50?["☁",_("Nevoeiro","Fog")]:k<70?["🌧",_("Chuva","Rain")]:k<80?["❄",_("Neve","Snow")]:k<90?["🌦",_("Aguaceiros","Showers")]:["⛈",_("Trovoada","Thunderstorm")];
+ c.innerHTML=`<div class="grp" style="padding:20px;text-align:center"><div style="font-size:20vw">${n[0]}</div><div style="font-size:14vw;font-weight:800">${Math.round(d.current.temperature_2m)}°</div><div>${n[1]}</div><small style="opacity:.6">${ok?_("A sua localização","Your location"):"Pemba ("+_("padrão","default")+")"}</small></div>`+grp([lin(_("Humidade","Humidity"),d.current.relative_humidity_2m+"%"),lin(_("Vento","Wind"),d.current.wind_speed_10m+" km/h")])+grp(d.daily.time.map((t,i)=>lin(t.slice(5),Math.round(d.daily.temperature_2m_min[i])+"° / "+Math.round(d.daily.temperature_2m_max[i])+"°")))})).catch(()=>c.innerHTML=`<p style="text-align:center;margin-top:15vh">${_("Sem internet para ver o tempo.","No internet for weather.")}</p>`)}},
+gal:{t:"Galeria",f(c){const m=()=>{const F=getF();c.innerHTML=F.length?`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${F.map((x,i)=>`<img data-i="${i}" src="${x}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px">`).join("")}</div>`:`<p style="text-align:center;margin-top:20vh">${_("Sem fotos. Tire uma na Câmara.","No photos. Take one in Camera.")}</p>`;
+ c.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;c.innerHTML=`<img src="${F[i]}" style="width:100%;border-radius:12px"><button class="b" id="del" style="width:100%;background:#ff3b30;color:#fff">${_("Apagar","Delete")}</button><button class="b" id="vlt" style="width:100%">${_("Voltar","Back")}</button>`;$("#del").onclick=()=>{F.splice(i,1);setF(F);m()};$("#vlt").onclick=m}};m()}},
+grav:{t:"Gravador",f(c){let mr,ch=[],st;c.innerHTML=`<button class="b" id="gr" style="width:100%">● ${_("Gravar","Record")}</button><audio id="au" controls style="width:100%;margin-top:14px;display:none"></audio><a id="dl" class="b" style="display:none;text-align:center;text-decoration:none;color:inherit">${_("Guardar ficheiro","Save file")}</a>`;
+ $("#gr").onclick=async()=>{if(mr&&mr.state=="recording"){mr.stop();$("#gr").textContent="● "+_("Gravar","Record");return}try{st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);ch=[];mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{const u=URL.createObjectURL(new Blob(ch,{type:mr.mimeType}));$("#au").src=u;$("#au").style.display="block";$("#dl").href=u;$("#dl").download="gravacao.webm";$("#dl").style.display="block";st.getTracks().forEach(t=>t.stop())};mr.start();$("#gr").textContent="■ "+_("Parar","Stop")}catch(e){$("#gr").textContent=_("Permita o microfone","Allow the microphone")}};fim=()=>{st&&st.getTracks().forEach(t=>t.stop())}}},
+mus:{t:"Música",f(c){c.innerHTML=`<input type="file" id="mf" accept="audio/*" multiple><div id="ml"></div><audio id="ma" controls style="width:100%;margin-top:14px"></audio>`;const a=$("#ma");a.volume=(S.vol||80)/100;let L=[];$("#mf").onchange=e=>{L=[...e.target.files];$("#ml").innerHTML=L.map((f,i)=>`<div class="lin" data-i="${i}"><span>${esc(f.name)}</span><b>▶</b></div>`).join("")};$("#ml").onclick=e=>{const r=e.target.closest("[data-i]");if(r){a.src=URL.createObjectURL(L[r.dataset.i]);a.play()}};fim=()=>a.pause()}},
+lem:{t:"Lembretes",f(c){const m=()=>{c.innerHTML=`<input id="li" placeholder="${_("Novo lembrete","New reminder")}"><button class="b" id="la" style="width:100%">${_("Adicionar","Add")}</button>`+S.todo.map((x,i)=>`<div class="lin" data-i="${i}"><span style="${x.d?"text-decoration:line-through;opacity:.5":""}">${esc(x.t)}</span><b>${x.d?"✓":"○"}</b></div>`).join("");
+ $("#la").onclick=()=>{const v=$("#li").value.trim();if(v){S.todo.push({t:v,d:0});gravar();m()}};c.onclick=e=>{const r=e.target.closest("[data-i]");if(r){const i=+r.dataset.i;if(S.todo[i].d)S.todo.splice(i,1);else S.todo[i].d=1;gravar();m()}}};m()}},
+mapas:{t:"Mapas",f(c){c.innerHTML=`<input id="mq" placeholder="${_("Procurar um lugar","Search a place")}"><button class="b" id="mg" style="width:100%">${_("Procurar","Search")}</button><button class="b" id="mh" style="width:100%">${_("Onde estou","Where am I")}</button><div id="mr"></div>`;
+ $("#mg").onclick=()=>{const q=$("#mq").value.trim();if(q)location.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)};
+ $("#mh").onclick=()=>posicao().then(([la,lo,ok])=>{$("#mr").innerHTML=grp([lin(_("Latitude","Latitude"),la.toFixed(5)),lin(_("Longitude","Longitude"),lo.toFixed(5))])+`<button class="b" style="width:100%" onclick="location.href='https://www.google.com/maps?q=${la},${lo}'">${_("Abrir no mapa","Open in map")}</button>`+(ok?"":`<p style="text-align:center;opacity:.6">${_("Localização não permitida: a mostrar Pemba.","Location not allowed: showing Pemba.")}</p>`)})}}});
+// ---- Definições completas ----
+const ROWT=(c,i,l,k)=>`<div class="row"><div class="si" style="background:${c}">${SI[k]||i}</div><span>${l}</span>${SW(k,S[k])}</div>`;
+PT.rede={t:()=>_("Rede","Network"),f(c){const n=navigator.connection||{};c.innerHTML=grp([lin(_("Estado","Status"),navigator.onLine?_("Ligado","Online"):_("Sem ligação","Offline")),lin(_("Tipo actual","Current type"),(n.effectiveType||"—").toUpperCase()),lin(_("Rede do J-PHONE","J-PHONE network"),"5G")])+`<p style="opacity:.6;margin:8px 4px">${_("Os interruptores de Wi-Fi, Bluetooth e Modo avião são do J-OS e ainda não ligam ao hardware.","The Wi-Fi, Bluetooth and Airplane mode switches belong to J-OS and are not yet connected to hardware.")}</p>`}};
+PT.tela={t:()=>_("Ecrã e brilho","Display & brightness"),f(c){const N=_("Auto|Claro|Escuro","Auto|Light|Dark").split("|"),K=["auto","claro","escuro"];c.innerHTML=grp([`<div class="row"><span>${_("Brilho","Brightness")}</span><input type="range" min="30" max="100" value="${S.br}" id="br" style="margin-left:auto;width:50%;padding:0;background:none"></div>`,
+ `<div class="row"><span>${_("Aparência","Appearance")}</span><span class="seg" style="margin-left:auto;display:flex;gap:6px">${K.map((k,i)=>`<button class="b" data-ap="${k}" style="${S.apar==k?"background:var(--ac);color:#fff":""}">${N[i]}</button>`).join("")}</span></div>`,
+ `<div class="row"><span>${_("Tamanho do texto","Text size")}</span><input type="range" min="85" max="130" value="${S.fs}" id="fs" style="margin-left:auto;width:45%;padding:0;background:none"></div>`,
+ R2(_("Manter ecrã ligado","Keep screen on"),SW("wake",S.wake)),lin(_("Tipo de ecrã","Display type"),"AMOLED")]);tg(c);const h=c.onclick;
+ c.onclick=e=>{const b=e.target.closest("[data-ap]");if(b){S.apar=b.dataset.ap;gravar();tema();PT.tela.f(c);return}h(e)};
+ $("#br").oninput=e=>{S.br=+e.target.value;gravar();aplicarBr()};$("#fs").oninput=e=>{S.fs=+e.target.value;gravar();aplicarFs()}}};
+PT.acess={t:()=>_("Acessibilidade","Accessibility"),f(c){c.innerHTML=grp([R2(_("Texto a negrito","Bold text"),SW("neg",S.neg)),R2(_("Reduzir movimento","Reduce motion"),SW("red",S.red))]);tg(c)}};
+PT.priv={t:()=>_("Privacidade","Privacy"),f(c){const P=[["camera",_("Câmara","Camera"),()=>navigator.mediaDevices.getUserMedia({video:true}).then(s=>s.getTracks().forEach(t=>t.stop()))],["microphone",_("Microfone","Microphone"),()=>navigator.mediaDevices.getUserMedia({audio:true}).then(s=>s.getTracks().forEach(t=>t.stop()))],["geolocation",_("Localização","Location"),()=>new Promise((o,e)=>navigator.geolocation.getCurrentPosition(o,e))]];
+ c.innerHTML=grp(P.map((p,i)=>`<div class="row" data-p="${i}"><span>${p[1]}</span><span class="v" id="ps${i}">—</span><b>›</b></div>`))+`<p style="opacity:.6;margin:8px 4px">${_("Toque numa linha para pedir permissão.","Tap a row to request permission.")}</p>`;
+ P.forEach((p,i)=>{navigator.permissions&&navigator.permissions.query({name:p[0]}).then(q=>{const m=()=>{const x=$("#ps"+i);if(x)x.textContent=({granted:_("Permitido","Allowed"),denied:_("Negado","Denied"),prompt:_("Perguntar","Ask")})[q.state]};m();q.onchange=m}).catch(()=>{})});
+ c.onclick=e=>{const r=e.target.closest("[data-p]");if(r)P[r.dataset.p][2]().catch(()=>{})}}};
+PT.conta={t:()=>_("Conta e aparelho","Account & device"),f(c){c.innerHTML=`<p style="margin:6px 4px">${_("O seu nome","Your name")}</p><input id="cd" value="${esc(S.dono)}"><p style="margin:6px 4px">${_("Nome do aparelho","Device name")}</p><input id="cn2" value="${esc(S.nome)}"><button class="b" id="cg" style="width:100%">${_("Guardar","Save")}</button>`;$("#cg").onclick=()=>{S.dono=$("#cd").value.trim()||S.dono;S.nome=$("#cn2").value.trim()||S.nome;gravar();$("#cg").textContent="✓"}}};
+PT.backup={t:()=>_("Cópia de segurança","Backup"),f(c){c.innerHTML=`<textarea id="bk" style="height:35vh;user-select:text">${esc(JSON.stringify(S))}</textarea><button class="b" id="bc" style="width:100%">${_("Copiar","Copy")}</button><button class="b" id="bi" style="width:100%">${_("Importar o texto acima","Import the text above")}</button><p id="bm" style="text-align:center"></p>`;
+ $("#bc").onclick=()=>{$("#bk").select();try{navigator.clipboard.writeText($("#bk").value)}catch(e){document.execCommand("copy")};$("#bm").textContent="✓"};
+ $("#bi").onclick=()=>{try{const o=JSON.parse($("#bk").value);if(typeof o!="object")throw 0;localStorage.setItem("jos",JSON.stringify(o));location.reload()}catch(e){$("#bm").textContent=_("Texto inválido.","Invalid text.")}}}};
+APPS.def={t:"Definições",f(c){sub=0;
+ c.innerHTML=`<div class="grp"><div class="row" data-g="conta"><div class="si" style="background:var(--vi);font-size:6vw;width:13vw;height:13vw;border-radius:50%">J</div><div><b style="opacity:1">${esc(S.dono)}</b><br><small style="opacity:.6">${esc(S.nome)}</small></div><b style="margin-left:auto">›</b></div></div>`+
+ grp([ROW("#7c4dff","🤖",_("Assistência inteligente","Smart assistance"),S.ia===false?_("Desligada","Off"):_("Ligada","On"),"ia")])+
+ grp([ROWT("#ff9500","✈",_("Modo avião","Airplane mode"),"aviao"),ROWT("#0a84ff","◉","Wi-Fi","wifi"),ROWT("#0a84ff","ᛒ","Bluetooth","bt"),ROW("#43a047","▮▮",_("Rede móvel","Mobile network"),"5G","rede"),ROWT("#34c759","⇄",_("Ponto de acesso","Hotspot"),"hot")])+
+ grp([ROW("#ff3b30","!",_("Notificações","Notifications"),"","notif"),ROW("#ff375f","♪",_("Som e vibração","Sound & haptics"),"","som"),ROWT("#5e5ce6","☾",_("Não incomodar","Do not disturb"),"dnd")])+
+ grp([ROW("#8e8e93","☀",_("Ecrã e brilho","Display & brightness"),"","tela"),ROW("#30b456","▲",_("Fundo de ecrã","Wallpaper"),WP[S.fundo].n,"fundos"),ROW("#ff9500","▦",_("Ecrã inicial","Home screen"),"","inicio"),ROW("#0a84ff","◐",_("Acessibilidade","Accessibility"),"","acess")])+
+ grp([ROW("#0a84ff","A",_("Idioma","Language"),S.lang=="en"?"English":"Português","idioma"),ROW("#ff9500","◷",_("Data e hora","Date & time"),"","hora"),ROW("#5e5ce6","◆",_("PIN e segurança","Passcode & security"),"","seg"),ROW("#34c759","◈",_("Privacidade","Privacy"),"","priv")])+
+ grp([ROW("#43a047","▮",_("Bateria","Battery"),"","bat2"),ROWT("#ffcc00","↯",_("Poupança de bateria","Battery saver"),"poup"),ROW("#00bfa5","▤",_("Armazenamento","Storage"),"128 GB","arm"),ROW("#7c4dff","▦",_("Memória RAM","Memory"),"12 GB","ram")])+
+ grp([ROW("#10234d","J",_("Sobre o J-PHONE","About J-PHONE"),"","sobre"),ROW("#8e8e93","↻",_("Actualização","Update"),"J-OS 2.0","upd"),ROW("#5856d6","▥",_("Aplicações","Apps"),String(A1.length+A2.length+A3.length+DK.length),"apl"),ROW("#00acc1","⎘",_("Cópia de segurança","Backup"),"","backup")])+grp([ROW("#34c759","?",_("Dicas e ajuda","Tips & help"),"","ajuda")])+
+ grp([ROW("#ff3b30","✕",_("Repor dados","Erase all data"),"","rep")]);
+ c.onclick=e=>{const t=e.target.closest("[data-t]");if(t){const k=t.dataset.t;S[k]=!S[k];if(k=="aviao"&&S.aviao){S.wifi=S.bt=S.hot=false}gravar();vib();aviso();aplicarBr();APPS.def.f(c);return}const x=e.target.closest("[data-g]");if(x)go(x.dataset.g)}}};
+function aplicar(){const en=S.lang=="en";
+ DIAS=en?"Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" "):"domingo segunda terça quarta quinta sexta sábado".split(" ");
+ MES=en?"January February March April May June July August September October November December".split(" "):"janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(" ");
+ $("#dica").textContent=_("Toque para desbloquear","Tap to unlock");$("#pt2").textContent=_("Digite o código","Enter passcode");$("#vt").textContent=_("‹ Voltar","‹ Back");
+ $("#g1").innerHTML=A1.map(ico).join("");$("#g2").innerHTML=A2.map(ico).join("");$("#gd").innerHTML=DK.map(ico).join("");rot();aviso();relogio();aplicarBr();aplicarFs();tema();wake()}
+// ===== J-Glass: Telefone, Assistente, Pesquisa e Centro de Controlo =====
+Object.assign(NM,{loja:["J-STORE","J-STORE"],tel:["Telefone","Phone"],ass:["Assistente","Assistant"],busca:["Pesquisar","Search"]});
+DK.splice(0,DK.length,["Telefone","#34c759","✆","tel"],["Mensagens","#00c2ff","✉","msgs"],["Navegador","#7c4dff","◎","nav"],["Assistente","#ff2d95","✦","ass"]);
+A2.push(["Contactos","#0097a7","@","cont"],["Notas","#ffb300","☰","notas"]);
+const ab=id=>{$("#tt").textContent=nm(id);co.innerHTML="";co.onclick=null;APPS[id].f(co)};
+Object.assign(APPS,{
+tel:{t:"Telefone",f(c){let n="";c.innerHTML=`<div id="vis" style="text-align:center;font-size:9vw;min-height:13vw"> </div><div class="pad" style="justify-content:center;margin:0 auto">${[1,2,3,4,5,6,7,8,9,"*",0,"#"].map(k=>`<button data-k="${k}"><b>${k}</b></button>`).join("")}</div><div style="display:flex;justify-content:center;gap:10vw;margin-top:2vh"><button class="b" id="tc" style="background:#34c759;color:#fff;width:22vw;font-size:7vw">✆</button><button class="b" id="td" style="width:22vw;font-size:7vw">⌫</button></div>`;
+ const m=()=>$("#vis").textContent=n||" ";c.onclick=e=>{const k=e.target.closest("[data-k]");if(k){n=(n+k.dataset.k).slice(0,18);vib();m()}};
+ $("#td").onclick=()=>{n=n.slice(0,-1);m()};$("#tc").onclick=()=>{if(n)location.href="tel:"+n}}},
+ass:{t:"Assistente",f(c){c.innerHTML=`<div id="al" style="min-height:45vh"></div><input id="aq" placeholder="${_("Pergunte ou dê um comando","Ask or give a command")}"><button class="b" id="ae" style="width:100%">${_("Enviar","Send")}</button>`;
+ const say=(w,t)=>{$("#al").insertAdjacentHTML("beforeend",`<div class="lin" style="${w?"":"justify-content:flex-end;background:var(--ac);color:#fff"}"><span>${esc(t)}</span></div>`)};
+ say(1,_(`Olá, ${S.dono}! Diga "hora", "data", "tempo", "bateria", "abrir câmara" ou "calcula 2+3".`,`Hello, ${S.dono}! Try "time", "date", "weather", "battery", "open camera" or "calculate 2+3".`));
+ const ir=async q=>{const l=q.toLowerCase();say(0,q);
+  const m=l.match(/^(?:calcula|calcular|calculate|quanto é)\s+([\d+\-*/().,\s]+)$/);
+  if(m){try{say(1,String(+Function('"use strict";return('+m[1].replace(/,/g,".")+")")().toFixed(8)))}catch(e){say(1,_("Não consegui calcular.","Could not calculate."))}return}
+  const a=l.match(/(?:abrir|abre|open)\s+(.+)/);
+  if(a){const id=Object.keys(NM).find(k=>k!="bloq"&&k!="busca"&&NM[k].some(n=>a[1].includes(n.toLowerCase())));if(id){say(1,_("A abrir…","Opening…"));setTimeout(()=>ab(id),500)}else say(1,_("Não encontrei essa aplicação.","App not found."));return}
+  if(/tempo|weather/.test(l)){say(1,_("A abrir o tempo…","Opening weather…"));setTimeout(()=>ab("tempo"),500);return}
+  if(/bateria|battery/.test(l)){const b=navigator.getBattery&&await navigator.getBattery();return say(1,b?Math.round(b.level*100)+"%":"—")}
+  if(/hora|time/.test(l))return say(1,new Date().toTimeString().slice(0,5));
+  if(/data|date|dia/.test(l))return say(1,DIAS[new Date().getDay()]+", "+new Date().toLocaleDateString());
+  if(/quem sou|meu nome|my name/.test(l))return say(1,S.dono);
+  if(/ol[aá]|hello|\boi\b/.test(l))return say(1,_("Olá! Em que posso ajudar?","Hello! How can I help?"));
+  say(1,_("Ainda não sei fazer isso. Tente: hora, data, tempo, bateria, abrir… ou calcula…","I can't do that yet. Try: time, date, weather, battery, open… or calculate…"))};
+ $("#ae").onclick=()=>{const v=$("#aq").value.trim();if(v){$("#aq").value="";ir(v)}};$("#aq").onkeydown=e=>{if(e.key=="Enter")$("#ae").onclick()}}},
+busca:{t:"Pesquisar",f(c){c.innerHTML=`<input id="sq" placeholder="${_("Pesquisar aplicações","Search apps")}"><div id="sr"></div>`;const T=[...A1,...A2,...A3,...DK];
+ const m=()=>{const q=$("#sq").value.toLowerCase();$("#sr").innerHTML=T.filter(a=>nm(a[3]).toLowerCase().includes(q)).map(a=>`<div class="lin" data-a="${a[3]}"><span>${nm(a[3])}</span><b>›</b></div>`).join("")};m();$("#sq").oninput=m;
+ $("#sr").onclick=e=>{const r=e.target.closest("[data-a]");if(!r)return;const id=r.dataset.a;if(id=="bloq"){$("#vt").onclick();aviso();ver("lock")}else ab(id)}}}});
+$("#tel").insertAdjacentHTML("beforeend",'<div id="cc"></div>');
+function ccR(){const T=[["aviao","✈",_("Avião","Airplane")],["wifi","◉","Wi-Fi"],["bt","ᛒ","Bluetooth"],["dnd","☾",_("Não incomodar","DND")],["poup","↯",_("Poupança","Saver")],["hot","⇄","Hotspot"]];
+ $("#cc").innerHTML=`<div class="ccg">${T.map(t=>`<div class="cct ${S[t[0]]?"on":""}" data-k="${t[0]}"><i>${t[1]}</i><span>${t[2]}</span></div>`).join("")}</div><div class="grp" style="padding:14px"><small>${_("Brilho","Brightness")}</small><input type="range" min="30" max="100" value="${S.br}" id="cb" style="padding:0"><small>${_("Volume","Volume")}</small><input type="range" min="0" max="100" value="${S.vol}" id="cv" style="padding:0"></div><div class="ccg">${[["calc","▦"],["camara","◉"],["crono","◷"],["lant","☀"]].map(a=>`<div class="cct" data-o="${a[0]}"><i>${a[1]}</i><span>${nm(a[0])}</span></div>`).join("")}</div><div id="ccx" style="text-align:center;font-size:8vw;margin-top:auto">⌃</div>`;
+ $("#cb").oninput=e=>{S.br=+e.target.value;gravar();aplicarBr()};$("#cv").oninput=e=>{S.vol=+e.target.value;gravar()}}
+function cc(on){const e=$("#cc");if(on){ccR();e.classList.add("on")}else e.classList.remove("on")}
+$("#cc").onclick=e=>{const k=e.target.closest("[data-k]"),o=e.target.closest("[data-o]");
+ if(k){const x=k.dataset.k;S[x]=!S[x];if(x=="aviao"&&S.aviao)S.wifi=S.bt=S.hot=false;gravar();vib();aviso();aplicarBr();ccR()}
+ else if(o){cc(0);abrir(o.dataset.o,$("#dock"))}else if(e.target.id=="ccx")cc(0)};
+let y0=null,y1=null;$("#home").addEventListener("pointerdown",e=>{y0=e.clientY<innerHeight*.15?e.clientY:null});
+$("#home").addEventListener("pointerup",e=>{if(y0!==null&&e.clientY-y0>70)cc(1);y0=null});
+$("#cc").addEventListener("pointerdown",e=>y1=e.clientY);$("#cc").addEventListener("pointerup",e=>{if(y1!==null&&y1-e.clientY>70)cc(0)});
+$("#hd").onclick=()=>cc(1);
+const ap0=aplicar;aplicar=function(){ap0();$(".pill span").textContent="🔍 "+_("Pesquisar","Search")};
+// ===== Definições: páginas extra =====
+PT.inicio={t:()=>_("Ecrã inicial","Home screen"),f(c){c.innerHTML=grp([R2(_("Mostrar barra Pesquisar","Show Search bar"),SW("pill",S.pill)),R2(_("Mostrar nome no rodapé","Show footer name"),SW("rod",S.rod))])+`<p style="opacity:.6;margin:8px 4px">${_("Deslize para o lado para ver a 2.ª página.","Swipe sideways to see page 2.")}</p>`;tg(c)}};
+PT.apl={t:()=>_("Aplicações","Apps"),f(c){const T=[...A1,...A2,...A3,...DK].filter(a=>a[3]!="bloq");c.innerHTML=grp(T.map(a=>`<div class="row"><div class="si" style="--c:${a[1]};background:${a[1]}">${GL[a[3]]||a[2]}</div><span>${nm(a[3])}</span><span class="v">J-OS 2.0</span></div>`))}};
+PT.ajuda={t:()=>_("Dicas e ajuda","Tips & help"),f(c){c.innerHTML=grp([lin(_("Centro de Controlo","Control Center"),_("Deslize do topo para baixo","Swipe down from the top")),lin(_("Mais aplicações","More apps"),_("Deslize para o lado","Swipe sideways")),lin(_("Procurar","Search"),_("Barra Pesquisar","Search bar")),lin(_("Assistente","Assistant"),_("Diga: abrir câmara","Say: open camera")),lin(_("Bloquear","Lock"),_("Ícone Bloquear","Lock icon"))])+`<div class="grp" style="padding:16px;text-align:center"><b>J-PHONE ULTRA 2027</b><br><small style="opacity:.7">${_("Criado por Josetinho (JST)","Created by Josetinho (JST)")}</small></div>`}};
+PT.som={t:()=>_("Som e vibração","Sound & haptics"),f(c){c.innerHTML=grp([R2(_("Vibração","Vibration"),SW("vib",S.vib)),R2(_("Sons de toque","Tap sounds"),SW("som",S.som)),`<div class="row"><span>${_("Volume","Volume")}</span><input type="range" min="0" max="100" value="${S.vol}" id="sv" style="margin-left:auto;width:50%;padding:0;background:none"></div>`])+`<button class="b" id="sp" style="width:100%">${_("Testar som","Test sound")}</button>`;tg(c);$("#sv").oninput=e=>{S.vol=+e.target.value;gravar()};$("#sp").onclick=()=>beep(2)}};
+PT.upd={t:()=>_("Actualização do sistema","System update"),f(c){c.innerHTML=grp([lin("J-OS","2.0"),lin(_("Versão de compilação","Build"),"2027.1")])+`<button class="b" id="uv" style="width:100%">${_("Procurar actualizações","Check for updates")}</button><p id="um" style="text-align:center;margin-top:10px"></p>`;$("#uv").onclick=()=>{$("#um").textContent=_("A procurar…","Checking…");setTimeout(()=>$("#um").textContent=_("O seu J-PHONE está actualizado.","Your J-PHONE is up to date."),1200)}}};
+PT.sobre={t:()=>_("Sobre o J-PHONE","About J-PHONE"),f(c){c.innerHTML=grp([lin(_("Nome","Name"),esc(S.nome)),lin(_("Modelo","Model"),"J-PHONE ULTRA 2027"),lin(_("Sistema","System"),"J-OS 2.0 • J-CORE"),lin(_("Versão de compilação","Build"),"2027.1"),lin("RAM","12 GB"),lin(_("Armazenamento","Storage"),"128 GB"),lin(_("Câmara traseira","Rear camera"),"200 MP"),lin(_("Ecrã","Display"),"AMOLED"),lin(_("Bateria","Battery"),"5.500 mAh"),lin(_("Rede","Network"),"5G"),lin(_("Carregamento","Charging"),_("Rápido","Fast")),lin(_("Segurança","Security"),_("Digital + rosto","Fingerprint + face")),lin(_("Fundador","Founder"),esc(S.dono))])}};
+const ap1=aplicar;aplicar=function(){ap1();$(".pill").style.display=S.pill===false?"none":"";$("#pie").style.display=S.rod===false?"none":""};
+// ===== J-STORE: loja de aplicações do J-PHONE =====
+const CAT=[["velha","Jogo da Velha","#ff9500","✕○","Jogue contra o J-PHONE"],["memo","Memória","#ff2d95","?","Encontre os pares"],["conv","Conversor","#0a84ff","⇄","km, kg, °C, m e litros"],["senha","Senhas","#5e5ce6","✱","Gere senhas fortes"],["dado","Dados","#34c759","⚂","Lance até 3 dados"],["des","Desenho","#00c2ff","✎","Desenhe e guarde na Galeria"],["tally","Contador","#ffb300","+1","Conte o que quiser"]];
+const apps3=()=>[...CAT.filter(a=>S.inst.includes(a[0])).map(a=>[a[1],a[2],a[3],a[0]]),...S.links.map((l,i)=>[l.n,"#7c4dff","↗","lk"+i])];
+Object.assign(APPS,{
+velha:{t:"Jogo da Velha",f(c){let b=Array(9).fill(""),f2=0;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],win=p=>W.some(w=>w.every(i=>b[i]==p));
+ const d=m=>{c.innerHTML=`<p style="text-align:center;margin:8px">${m||_("É a sua vez (X)","Your turn (X)")}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${b.map((v,i)=>`<button class="b" data-i="${i}" style="aspect-ratio:1;font-size:14vw;margin:0;color:${v=="X"?"var(--ac)":"var(--tx)"}">${v}</button>`).join("")}</div><button class="b" id="vr" style="width:100%;margin-top:12px">${_("Novo jogo","New game")}</button>`;$("#vr").onclick=()=>{b=Array(9).fill("");f2=0;d()}};
+ c.onclick=e=>{const k=e.target.closest("[data-i]");if(!k||f2)return;const i=+k.dataset.i;if(b[i])return;b[i]="X";vib();if(win("X")){f2=1;return d(_("Ganhou!","You won!"))}if(!b.includes("")){f2=1;return d(_("Empate.","Draw."))}
+  const L=b.map((v,j)=>v?-1:j).filter(j=>j>=0);let m=null;for(const p of["O","X"]){for(const j of L){b[j]=p;const w=win(p);b[j]="";if(w){m=j;break}}if(m!==null)break}if(m===null)m=b[4]?L[Math.floor(Math.random()*L.length)]:4;b[m]="O";
+  if(win("O")){f2=1;return d(_("O J-PHONE ganhou.","J-PHONE won."))}if(!b.includes("")){f2=1;return d(_("Empate.","Draw."))}d()};d()}},
+memo:{t:"Memória",f(c){const E=["🦁","🐘","🦒","🐢","🦜","🐠","🌴","⭐"],D=[...E,...E].sort(()=>Math.random()-.5),dn=new Set();let op=[],lk=0,mv=0,tm=0;
+ const m=()=>{c.innerHTML=`<p style="text-align:center;margin:8px">${dn.size==16?_("Parabéns! Terminou em ","Well done! Finished in ")+mv+_(" jogadas"," moves"):_("Jogadas: ","Moves: ")+mv}</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${D.map((v,i)=>`<button class="b" data-i="${i}" style="aspect-ratio:1;font-size:9vw;margin:0">${dn.has(i)||op.includes(i)?v:"?"}</button>`).join("")}</div>`};
+ c.onclick=e=>{const k=e.target.closest("[data-i]");if(!k||lk)return;const i=+k.dataset.i;if(dn.has(i)||op.includes(i))return;op.push(i);vib();if(op.length==2){mv++;if(D[op[0]]==D[op[1]]){op.forEach(x=>dn.add(x));op=[]}else{lk=1;tm=setTimeout(()=>{op=[];lk=0;m()},700)}}m()};m();fim=()=>clearTimeout(tm)}},
+conv:{t:"Conversor",f(c){const U=[["km → milhas",v=>v*.621371,"mi"],["milhas → km",v=>v/.621371,"km"],["kg → libras",v=>v*2.20462,"lb"],["libras → kg",v=>v/2.20462,"kg"],["°C → °F",v=>v*9/5+32,"°F"],["°F → °C",v=>(v-32)*5/9,"°C"],["m → pés",v=>v*3.28084,"ft"],["litros → galões",v=>v*.264172,"gal"]];
+ c.innerHTML=`<select id="cu">${U.map((u,i)=>`<option value="${i}">${u[0]}</option>`).join("")}</select><input id="cv2" type="number" placeholder="${_("Valor","Value")}"><div id="vis" style="text-align:center;font-size:11vw;margin-top:4vh">—</div>`;
+ const m=()=>{const v=parseFloat($("#cv2").value),u=U[+$("#cu").value];$("#vis").textContent=isNaN(v)?"—":(+u[1](v).toFixed(4))+" "+u[2]};$("#cu").onchange=m;$("#cv2").oninput=m}},
+senha:{t:"Senhas",f(c){c.innerHTML=`<div id="vis" style="font-size:6.5vw;text-align:center;word-break:break-all;margin:5vh 0;user-select:text">—</div><div class="row"><span>${_("Tamanho","Length")}: <b id="sl">14</b></span><input type="range" min="8" max="32" value="14" id="sz" style="margin-left:auto;width:50%;padding:0;background:none"></div><button class="b" id="sg" style="width:100%">${_("Gerar senha","Generate")}</button><button class="b" id="sc" style="width:100%">${_("Copiar","Copy")}</button>`;
+ const g=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?",n=+$("#sz").value,x=new Uint32Array(n);crypto.getRandomValues(x);$("#sl").textContent=n;$("#vis").textContent=[...x].map(v=>A[v%A.length]).join("")};g();$("#sz").oninput=g;$("#sg").onclick=g;
+ $("#sc").onclick=()=>{try{navigator.clipboard.writeText($("#vis").textContent);$("#sc").textContent="✓"}catch(e){}}}},
+dado:{t:"Dados",f(c){let n=1,t=0;c.innerHTML=`<div class="ccg" style="grid-template-columns:repeat(3,1fr)">${[1,2,3].map(k=>`<button class="b" data-n="${k}" style="margin:0">${k}</button>`).join("")}</div><div id="vis" style="text-align:center;font-size:20vw;margin:6vh 0;min-height:24vw">🎲</div><button class="b" id="dl2" style="width:100%">${_("Lançar","Roll")}</button>`;
+ c.onclick=e=>{const k=e.target.closest("[data-n]");if(k)n=+k.dataset.n};const F="⚀⚁⚂⚃⚄⚅";
+ $("#dl2").onclick=()=>{clearInterval(t);let i=0;vib();t=setInterval(()=>{const r=Array.from({length:n},()=>Math.floor(Math.random()*6));$("#vis").textContent=r.map(x=>F[x]).join(" ");if(++i>8){clearInterval(t);$("#vis").insertAdjacentHTML("beforeend",`<div style="font-size:6vw">${_("Total","Total")}: ${r.reduce((a,x)=>a+x+1,0)}</div>`)}},70)};fim=()=>clearInterval(t)}},
+des:{t:"Desenho",f(c){let cor="#ffffff",dw=0;c.innerHTML=`<canvas id="cv3" style="width:100%;height:55vh;border-radius:16px;background:rgba(0,0,0,.35);touch-action:none"></canvas><div class="pal" id="pl">${["#ffffff","#ff375f","#ff9500","#ffd60a","#30d158","#00e5ff","#7c4dff"].map(k=>`<i data-c="${k}" style="background:${k};width:9vw;height:9vw"></i>`).join("")}</div><button class="b" id="dc" style="width:100%">${_("Limpar","Clear")}</button><button class="b" id="dg" style="width:100%">${_("Guardar na Galeria","Save to Gallery")}</button>`;
+ const cv=$("#cv3"),x=cv.getContext("2d");const rs=()=>{const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;x.lineCap="round";x.lineWidth=5};setTimeout(rs,60);
+ const p=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};cv.onpointerdown=e=>{dw=1;x.strokeStyle=cor;x.beginPath();x.moveTo(...p(e))};cv.onpointermove=e=>{if(dw){x.lineTo(...p(e));x.stroke()}};cv.onpointerup=()=>dw=0;
+ $("#pl").onclick=e=>{const k=e.target.dataset.c;if(k)cor=k};$("#dc").onclick=()=>x.clearRect(0,0,cv.width,cv.height);
+ $("#dg").onclick=()=>{const q=document.createElement("canvas");q.width=cv.width;q.height=cv.height;const y=q.getContext("2d");y.fillStyle="#1a0f33";y.fillRect(0,0,q.width,q.height);y.drawImage(cv,0,0);const F=getF();F.push(q.toDataURL("image/jpeg",.7));setF(F.slice(-12));$("#dg").textContent="✓"}}},
+tally:{t:"Contador",f(c){const m=()=>{c.innerHTML=`<div id="vis" style="text-align:center;font-size:30vw;margin:8vh 0">${S.tally}</div><div class="ccg" style="grid-template-columns:repeat(3,1fr)"><button class="b" data-d="-1" style="margin:0">−1</button><button class="b" data-d="0" style="margin:0">0</button><button class="b" data-d="1" style="margin:0;background:var(--ac);color:#fff">+1</button></div>`};
+ c.onclick=e=>{const k=e.target.closest("[data-d]");if(!k)return;const d=+k.dataset.d;S.tally=d?S.tally+d:0;gravar();vib();m()};m()}},
+loja:{t:"J-STORE",f(c){let tm=0;const m=()=>{c.innerHTML=`<div class="grp" style="padding:16px;text-align:center"><b style="font-size:6vw">J-STORE</b><br><small style="opacity:.7">${_("Aplicações para o seu J-PHONE","Apps for your J-PHONE")}</small></div><div class="grp">${CAT.map(a=>{const on=S.inst.includes(a[0]);return`<div class="row" data-s="${a[0]}"><div class="si" style="background:${a[2]}">${a[3]}</div><div style="flex:1"><b style="opacity:1">${a[1]}</b><br><small style="opacity:.65">${a[4]}</small></div>${on?`<button class="b" data-x="o" style="margin:0 4px 0 0;padding:8px 12px;background:var(--ac);color:#fff">${_("Abrir","Open")}</button><button class="b" data-x="r" style="margin:0;padding:8px 12px">✕</button>`:`<button class="b" data-x="g" style="margin:0;padding:8px 14px;background:var(--ac);color:#fff">${_("Obter","Get")}</button>`}</div>`}).join("")}</div>
+ <h3 style="margin:16px 4px 6px">${_("Adicionar atalho de site","Add website shortcut")}</h3><input id="ln" placeholder="${_("Nome","Name")}"><input id="lu" placeholder="https://…" inputmode="url"><button class="b" id="la2" style="width:100%">${_("Adicionar atalho","Add shortcut")}</button>${S.links.map((l,i)=>`<div class="lin" data-l="${i}"><span>${esc(l.n)}</span><b>✕</b></div>`).join("")}<p style="opacity:.6;margin:8px 4px;font-size:3.6vw">${_("Os atalhos abrem o site no navegador.","Shortcuts open the website in the browser.")}</p>`;
+ $("#la2").onclick=()=>{let u=$("#lu").value.trim(),n=$("#ln").value.trim();if(!u)return;if(!/^https?:\/\//.test(u))u="https://"+u;if(!n)n=u.replace(/^https?:\/\//,"").split("/")[0];S.links.push({n:n.slice(0,14),u});gravar();aplicar();m()}};
+ c.onclick=e=>{const l=e.target.closest("[data-l]");if(l){S.links.splice(+l.dataset.l,1);gravar();aplicar();m();return}const r=e.target.closest("[data-s]"),x=e.target.dataset.x;if(!r||!x)return;const id=r.dataset.s;
+  if(x=="o"){$("#tt").textContent=CAT.find(a=>a[0]==id)[1];co.innerHTML="";co.onclick=null;fim=null;APPS[id].f(co);return}
+  if(x=="r"){S.inst=S.inst.filter(k=>k!=id);gravar();aplicar();m();return}
+  let p=0;e.target.disabled=true;tm=setInterval(()=>{p+=14;if(p>=100){clearInterval(tm);S.inst.push(id);log(CAT.find(a=>a[0]==id)[1]+" "+_("instalada","installed"));gravar();aplicar();m()}else e.target.textContent=p+"%"},180)};m();fim=()=>clearInterval(tm)}}});
+const apl0=PT.apl.f;PT.apl.f=function(c){apl0(c);c.insertAdjacentHTML("beforeend",grp(apps3().map(a=>`<div class="row"><div class="si" style="background:${a[1]}">${a[2]}</div><span>${esc(a[0])}</span><span class="v">J-STORE</span></div>`)))};
+const apl1=aplicar;aplicar=function(){apl1();const A=apps3();$("#g3").innerHTML=A.map(ico).join("");$("#g3t").textContent=_("As minhas aplicações","My apps");$("#g3v").textContent=A.length?"":_("Ainda não instalou aplicações. Abra a J-STORE.","No apps installed yet. Open J-STORE.")};
+// ===== Reposição de aplicações, transparência total e J-STORE com pesquisa =====
+const LOCKSVG=A1.find(a=>a[3]=="bloq")[2];
+const P1=[["Calculadora","#ff9500","+−","calc"],["Agenda","#e0383e","31","agenda"],["Cronómetro","#0a84ff","◷","crono"],["Notas","#ffb300","☰","notas"],["Câmara","#6e6e73","◉","camara"],["Galeria","#ff375f","▣","gal"],["Relógio","#ff9500","◔","mundo"],["Tempo","#0a84ff","☁","tempo"],["Música","#fc3c44","♫","mus"],["Contactos","#0097a7","@","cont"],["Definições","#8e8e93","⚙","def"],["J-STORE","#00b0ff","⇩","loja"]];
+const P2=[["Mapas","#34c759","⌖","mapas"],["Gravador","#ff3b30","●","grav"],["Lembretes","#ff9f0a","✓","lem"],["Jogos","#ff2d95","▶","jogos"],["Lanterna","#fdd835","lanterna","lant"],["Bateria","#43a047","▮","bat"],["Espaço","#00bfa5","▤","esp"],["J-PHONE","#10234d","J","jphone"]];
+const A3=[["Temas","#ff375f","◈","temas"],["Fundos","#30b456","▲","fundos"],["Avisos","#ff5252","!","avisos"],["Bloquear","#5e5ce6",LOCKSVG,"bloq"]];
+A1.splice(0,A1.length,...P1);A2.splice(0,A2.length,...P2);
+Object.assign(NM,{temas:["Temas","Themes"],avisos:["Avisos","Alerts"]});
+const log=t=>{S.log=(S.log||[]);S.log.push({t,h:new Date().toTimeString().slice(0,5)});S.log=S.log.slice(-20);gravar()};
+Object.assign(APPS,{
+temas:{t:"Temas",f(c){APPS.fundos.f(c)}},
+avisos:{t:"Avisos",f(c){const L=(S.log||[]).slice().reverse(),M=S.msgs.slice(-5).reverse();c.innerHTML=(L.length||M.length)?grp([...L.map(x=>lin(x.h,esc(x.t))),...M.map(x=>lin(_("Mensagens","Messages"),esc(x)))]):`<p style="text-align:center;margin-top:20vh;opacity:.7">${_("Sem avisos.","No alerts.")}</p>`}}});
+// transparência do sistema
+function aplicarTr(){const t=(S.tr==null?70:S.tr)/100,cl=$("#tel").classList.contains("claro");
+ $("#tel").style.setProperty("--card",cl?`rgba(255,255,255,${(.75-.45*t).toFixed(2)})`:`rgba(255,255,255,${(.22-.16*t).toFixed(2)})`);
+ $("#app").style.setProperty("--bg",cl?`rgba(255,255,255,${(.7-.5*t).toFixed(2)})`:`rgba(12,6,32,${(.75-.55*t).toFixed(2)})`)}
+const tm0=tema;tema=function(){tm0();aplicarTr()};
+const tl0=PT.tela.f;PT.tela.f=function(c){tl0(c);c.querySelector(".grp").insertAdjacentHTML("afterbegin",`<div class="row"><span>${_("Transparência","Transparency")}</span><input type="range" min="0" max="100" value="${S.tr}" id="tr" style="margin-left:auto;width:50%;padding:0;background:none"></div>`);$("#tr").oninput=e=>{S.tr=+e.target.value;gravar();aplicarTr()}};
+// J-STORE com pesquisa
+const PLAY=q=>"https://play.google.com/store/search?q="+encodeURIComponent(q)+"&c=apps",abrirUrl=u=>{const w=window.open(u,"_blank");if(!w)location.href=u};
+APPS.loja={t:"J-STORE",f(c){let tm=0,ult="";
+ const POP=["WhatsApp","Facebook","Instagram","TikTok","YouTube","Telegram","Spotify","Netflix","Free Fire","Google Maps","Gmail","Chrome"],CT=[["Jogos","Games"],["Redes sociais","Social"],["Música","Music"],["Educação","Education"],["Fotografia","Photo"],["Ferramentas","Tools"],["Finanças","Finance"],["Saúde","Health"]];
+ const chip=(k,l)=>`<button class="b" data-q="${esc(k)}" style="margin:0;padding:8px 12px;font-size:3.6vw">${esc(l)}</button>`,fl='display:flex;flex-wrap:wrap;gap:8px';
+ const procurar=async q=>{q=q.trim();if(!q)return;const o=$("#sr2");o.innerHTML=`<p style="text-align:center;opacity:.7">${_("A procurar…","Searching…")}</p>`;
+  const top=`<div class="grp"><div class="row" data-gp="${encodeURIComponent(q)}"><div class="si" style="background:#34c759">▶</div><span>${_("Procurar «","Search «")+esc(q)+_("» na Play Store","» on Play Store")}</span><b>›</b></div></div>`;
+  try{const r=await fetch("https://itunes.apple.com/search?media=software&limit=15&term="+encodeURIComponent(q)),d=await r.json();
+   ult=top+(d.results&&d.results.length?`<div class="grp">${d.results.map(a=>`<div class="row" data-gp="${encodeURIComponent(a.trackName)}"><img src="${esc(a.artworkUrl100||"")}" alt="" onerror="this.style.visibility='hidden'" style="width:11vw;height:11vw;border-radius:3vw;flex:none"><div style="flex:1;min-width:0"><b style="opacity:1">${esc(a.trackName)}</b><br><small style="opacity:.65">${esc(a.primaryGenreName||"")}${a.averageUserRating?" • "+a.averageUserRating.toFixed(1)+"★":""}</small></div><button class="b" style="margin:0;padding:8px 12px;background:var(--ac);color:#fff">${_("Baixar","Get")}</button></div>`).join("")}</div>`:`<p style="text-align:center;opacity:.7">${_("Sem resultados.","No results.")}</p>`)}
+  catch(e){ult=top+`<p style="opacity:.7;text-align:center;margin:8px">${_("Não foi possível listar aqui (precisa de internet). Use o botão acima.","Could not list here (internet needed). Use the button above.")}</p>`}
+  if($("#sr2"))$("#sr2").innerHTML=ult};
+ const m=()=>{c.innerHTML=`<div class="grp" style="padding:16px;text-align:center"><b style="font-size:6vw">J-STORE</b><br><small style="opacity:.7">${_("Encontre e baixe aplicações","Find and get apps")}</small></div>
+ <div class="grp" style="padding:12px"><input id="qs" placeholder="${_("Pesquisar qualquer aplicação","Search any app")}"><button class="b" id="qb" style="width:100%">${_("Pesquisar","Search")}</button><div style="${fl};margin-top:8px">${CT.map(x=>chip(_(x[0],x[1]),_(x[0],x[1]))).join("")}</div></div>
+ <div id="sr2"></div><h3 style="margin:14px 4px 8px">${_("Populares","Popular")}</h3><div style="${fl}">${POP.map(p=>chip(p,p)).join("")}</div><p style="opacity:.6;margin:8px 4px;font-size:3.6vw">${_("Baixar abre a Play Store, onde a instalação é feita.","Get opens the Play Store, where the app is installed.")}</p>
+ <h3 style="margin:14px 4px 8px">${_("Aplicações do J-PHONE","J-PHONE apps")}</h3><div class="grp">${CAT.map(a=>{const on=S.inst.includes(a[0]);return`<div class="row" data-s="${a[0]}"><div class="si" style="background:${a[2]}">${a[3]}</div><div style="flex:1"><b style="opacity:1">${a[1]}</b><br><small style="opacity:.65">${a[4]}</small></div>${on?`<button class="b" data-x="o" style="margin:0 4px 0 0;padding:8px 12px;background:var(--ac);color:#fff">${_("Abrir","Open")}</button><button class="b" data-x="r" style="margin:0;padding:8px 12px">✕</button>`:`<button class="b" data-x="g" style="margin:0;padding:8px 14px;background:var(--ac);color:#fff">${_("Obter","Get")}</button>`}</div>`}).join("")}</div>
+ <h3 style="margin:16px 4px 6px">${_("Adicionar atalho de site","Add website shortcut")}</h3><input id="ln" placeholder="${_("Nome","Name")}"><input id="lu" placeholder="https://…" inputmode="url"><button class="b" id="la2" style="width:100%">${_("Adicionar atalho","Add shortcut")}</button>${S.links.map((l,i)=>`<div class="lin" data-l="${i}"><span>${esc(l.n)}</span><b>✕</b></div>`).join("")}`;
+  $("#sr2").innerHTML=ult;$("#qs").onkeydown=e=>{if(e.key=="Enter")procurar($("#qs").value)};
+  $("#la2").onclick=()=>{let u=$("#lu").value.trim(),n=$("#ln").value.trim();if(!u)return;if(!/^https?:\/\//.test(u))u="https://"+u;if(!n)n=u.replace(/^https?:\/\//,"").split("/")[0];S.links.push({n:n.slice(0,14),u});gravar();aplicar();m()}};
+ c.onclick=e=>{const g=e.target.closest("[data-gp]");if(g){abrirUrl(PLAY(decodeURIComponent(g.dataset.gp)));return}
+  const q=e.target.closest("[data-q]");if(q){$("#qs").value=q.dataset.q;procurar(q.dataset.q);return}
+  if(e.target.id=="qb"){procurar($("#qs").value);return}
+  const l=e.target.closest("[data-l]");if(l){S.links.splice(+l.dataset.l,1);gravar();aplicar();m();return}
+  const r=e.target.closest("[data-s]"),x=e.target.dataset.x;if(!r||!x)return;const id=r.dataset.s;
+  if(x=="o"){$("#tt").textContent=CAT.find(a=>a[0]==id)[1];co.innerHTML="";co.onclick=null;fim=null;APPS[id].f(co);return}
+  if(x=="r"){S.inst=S.inst.filter(k=>k!=id);log(CAT.find(a=>a[0]==id)[1]+" "+_("removida","removed"));gravar();aplicar();m();return}
+  let p=0;e.target.disabled=true;tm=setInterval(()=>{p+=14;if(p>=100){clearInterval(tm);S.inst.push(id);log(CAT.find(a=>a[0]==id)[1]+" "+_("instalada","installed"));gravar();aplicar();m()}else e.target.textContent=p+"%"},180)};m();fim=()=>clearInterval(tm)}};
+const ap2=aplicar;aplicar=function(){ap2();$("#g1").innerHTML=A1.map(ico).join("");$("#g2").innerHTML=A2.map(ico).join("");$("#g4").innerHTML=A3.map(ico).join("");$("#g4t").textContent=_("Mais aplicações","More apps");aplicarTr()};
+// ===== Ícones reais e aplicações reais =====
+const GL={calc:"<svg viewBox='0 0 24 24'><rect x='4' y='1.5' width='16' height='21' rx='3' fill='#455a64'/><rect x='6' y='3.5' width='12' height='5' rx='1.2' fill='#aed581'/><g fill='#eceff1'><circle cx='8' cy='12' r='1.4'/><circle cx='12' cy='12' r='1.4'/><circle cx='16' cy='12' r='1.4'/><circle cx='8' cy='16' r='1.4'/><circle cx='12' cy='16' r='1.4'/><circle cx='8' cy='19.5' r='1.4'/><circle cx='12' cy='19.5' r='1.4'/></g><rect x='14.4' y='14.6' width='3.2' height='6.2' rx='1.6' fill='#ff9800'/></svg>",agenda:"📅",crono:"⏱️",notas:"📝",camara:"📷",gal:"🖼️",mundo:"🕓",tempo:"⛅",mus:"🎵",cont:"👤",def:"⚙️",loja:"🛍️",mapas:"🗺️",grav:"🎙️",lem:"✅",jogos:"🎮",lant:"💡",bat:"🔋",esp:"💾",jphone:"📱",temas:"🎨",fundos:"🌄",avisos:"🔔",bloq:"🔒",tel:"📞",msgs:"💬",nav:"🌐",ass:"🤖"};
+[["velha","❌⭕"],["memo","🃏"],["conv","🔄"],["senha","🔑"],["dado","🎲"],["des","🖌️"],["tally","🔢"]].forEach(([k,g])=>{CAT.find(a=>a[0]==k)[3]=g});
+const num=n=>{let d=String(n).replace(/\D/g,"");if(d.length==9&&d[0]=="8")d="258"+d;return d};
+APPS.lant={t:"Lanterna",f(c){let st,tr,on=0;c.innerHTML=`<div id="lb" style="text-align:center;font-size:42vw;margin-top:6vh;transition:.3s">💡</div><div id="ls" style="text-align:center;margin:8px;min-height:6vw"></div><button class="b" id="lt" style="width:100%"></button>`;
+ const luz=async v=>{on=v;$("#lb").style.filter=v?"drop-shadow(0 0 40px #ffd54f)":"grayscale(1) brightness(.55)";c.style.background=v?"#fff8d6":"";c.style.color=v?"#222":"";$("#lt").textContent=v?_("Desligar","Turn off"):_("Ligar","Turn on");$("#lt").style.background=v?"#ffb300":"";$("#lt").style.color=v?"#222":"";
+  try{if(v){if(!st){st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});tr=st.getVideoTracks()[0]}const cp=tr.getCapabilities?tr.getCapabilities():{};if(cp.torch){await tr.applyConstraints({advanced:[{torch:true}]});$("#ls").textContent=_("Flash ligado","Flash on")}else $("#ls").textContent=_("Sem flash neste aparelho: a usar o ecrã como luz.","No flash on this device: using the screen as light.")}else{tr&&await tr.applyConstraints({advanced:[{torch:false}]});$("#ls").textContent=""}}catch(e){if($("#ls"))$("#ls").textContent=_("A usar o ecrã como luz.","Using the screen as light.")}};
+ $("#lt").onclick=()=>luz(!on);luz(1);const ao=setTimeout(()=>{if(on){luz(0);toast(_("Desliguei a lanterna após 5 minutos para poupar bateria","Flashlight turned off after 5 minutes to save battery"))}},300000);fim=()=>{clearTimeout(ao);c.style.background="";c.style.color="";try{tr&&tr.applyConstraints({advanced:[{torch:false}]}).catch(()=>{})}catch(e){}st&&st.getTracks().forEach(t=>t.stop())}}};
+APPS.msgs={t:"Mensagens",f(c){const C=S.cont;c.innerHTML=(C.length?`<select id="mc"><option value="">${_("Escolher contacto","Pick a contact")}</option>${C.map(x=>`<option value="${esc(x.m)}">${esc(x.n)}</option>`).join("")}</select>`:"")+`<input id="mn" placeholder="${_("Número (ex.: 84 123 4567)","Number")}" inputmode="tel"><textarea id="mt" style="height:22vh" placeholder="${_("Escreva a mensagem","Write your message")}"></textarea><button class="b" id="ms" style="width:100%;background:var(--ac);color:#fff">💬 SMS</button><button class="b" id="mw" style="width:100%;background:#25d366;color:#fff">WhatsApp</button><p style="opacity:.6;font-size:3.6vw;margin:6px 4px">${_("Abre a aplicação de SMS ou o WhatsApp do telemóvel, já com a mensagem escrita.","Opens your phone's SMS app or WhatsApp with the message ready.")}</p>`+S.msgs.slice(-8).reverse().map(x=>`<div class="lin"><span>${esc(x)}</span></div>`).join("");
+ if($("#mc"))$("#mc").onchange=e=>{$("#mn").value=e.target.value};
+ const reg=()=>{S.msgs.push(new Date().toTimeString().slice(0,5)+"  → "+($("#mn").value||"?")+": "+$("#mt").value.slice(0,40));S.msgs=S.msgs.slice(-50);gravar()};
+ $("#ms").onclick=()=>{const n=$("#mn").value.trim();if(!n)return;reg();location.href="sms:"+n.replace(/\s/g,"")+"?body="+encodeURIComponent($("#mt").value)};
+ $("#mw").onclick=()=>{const n=num($("#mn").value);if(!n)return;reg();abrirUrl("https://wa.me/"+n+"?text="+encodeURIComponent($("#mt").value))}}};
+APPS.cont={t:"Contactos",f(c){const bt='class="b" style="flex:1;text-align:center;text-decoration:none;color:inherit;margin:0"';const m=()=>{c.innerHTML=`<input id="cn" placeholder="${_("Nome","Name")}"><input id="cm" placeholder="${_("Número","Number")}" inputmode="tel"><button class="b" id="ca" style="width:100%">${_("Guardar","Save")}</button>`+S.cont.map((x,i)=>`<div class="grp" style="padding:12px"><b>${esc(x.n)}</b> <small style="opacity:.7">${esc(x.m)}</small><div style="display:flex;gap:8px;margin-top:8px"><a ${bt} href="tel:${esc(x.m.replace(/\s/g,""))}">📞</a><a ${bt} href="sms:${esc(x.m.replace(/\s/g,""))}">💬</a><a ${bt} target="_blank" href="https://wa.me/${num(x.m)}">WhatsApp</a><button class="b" data-d="${i}" style="margin:0">✕</button></div></div>`).join("");
+ $("#ca").onclick=()=>{const n=$("#cn").value.trim(),t=$("#cm").value.trim();if(n&&t){S.cont.push({n,m:t});gravar();m()}}};
+ c.onclick=e=>{const d=e.target.closest("[data-d]");if(d){S.cont.splice(+d.dataset.d,1);gravar();m()}};m()}};
+const gal0=APPS.gal.f;APPS.gal.f=function(c){gal0(c);c.insertAdjacentHTML("afterbegin",`<label class="b" style="display:block;text-align:center;margin-bottom:10px">📥 ${_("Importar fotos do telemóvel","Import photos")}<input type="file" id="gi" accept="image/*" multiple hidden></label>`);
+ $("#gi").onchange=e=>{const fs=[...e.target.files];let n=0;fs.forEach(f=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const q=document.createElement("canvas");q.width=Math.min(720,im.width);q.height=q.width*im.height/im.width;q.getContext("2d").drawImage(im,0,0,q.width,q.height);const F=getF();F.push(q.toDataURL("image/jpeg",.6));setF(F.slice(-12));URL.revokeObjectURL(u);if(++n==fs.length)APPS.gal.f(c)};im.src=u})}};
+const ass0=APPS.ass.f;APPS.ass.f=function(c){ass0(c);const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;$("#ae").insertAdjacentHTML("beforebegin",`<button class="b" id="am" style="width:100%">🎤 ${_("Falar","Speak")}</button>`);
+ $("#am").onclick=()=>{const r=new SR();r.lang=S.lang=="en"?"en-US":"pt-PT";r.onresult=e=>{$("#aq").value=e.results[0][0].transcript;$("#ae").onclick()};r.onerror=()=>{$("#am").textContent=_("Permita o microfone","Allow the microphone")};r.start();$("#am").textContent="🎤 …"}};
+// ===== J-CORE Inteligente: o telemóvel detecta e corrige problemas sozinho =====
+const WIFI="<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round'><path d='M2.5 9a14 14 0 0119 0'/><path d='M5.5 12.5a9.5 9.5 0 0113 0'/><path d='M8.8 16a5 5 0 016.4 0'/><circle cx='12' cy='19.5' r='1.3' fill='#fff'/></svg>",BTH="<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 7.5l11 9-5.5 4.5V3L17 7.5 6 16.5'/></svg>";
+const SI={aviao:"✈️",wifi:WIFI,bt:BTH,rede:"📶",hot:"🔗",notif:"🔔",som:"🔊",dnd:"🌙",tela:"☀️",fundos:"🌄",inicio:"🏠",acess:"♿",idioma:"🌍",hora:"🕒",seg:"🔐",priv:"🛡️",bat2:"🔋",poup:"⚡",arm:"💾",ram:"🧠",sobre:"ℹ️",upd:"🔄",apl:"📦",backup:"☁️",ajuda:"💡",rep:"🗑️",conta:"👤",ia:"🤖"};
+const JC={res:[],t:0};
+document.querySelector("#tel").insertAdjacentHTML("beforeend",'<div id="toast"></div>');
+function toast(m){const e=$("#toast");e.textContent="🤖 "+m;e.classList.add("on");clearTimeout(JC.t);JC.t=setTimeout(()=>e.classList.remove("on"),4800)}
+async function diag(man){const R=[],ok=t=>R.push(["ok",t]),fx=t=>{R.push(["fx",t]);log("J-CORE: "+t);toast(t)},al=t=>R.push(["al",t]);
+ let c=0;if(!/^\d{4}$/.test(S.pin)){S.pin="1234";c++}for(const k of["inst","links","cont","msgs","todo","log"])if(!Array.isArray(S[k])){S[k]=[];c++}
+ if(!(S.br>=30&&S.br<=100)){S.br=100;c++}if(!(S.fs>=85&&S.fs<=130)){S.fs=100;c++}if(!(S.tr>=0&&S.tr<=100)){S.tr=70;c++}if(!WP[S.fundo]){S.fundo="aurora";c++}if(S.lang!="pt"&&S.lang!="en"){S.lang="pt";c++}
+ if(c){fx(_("Corrigi "+c+" definições inválidas","Fixed "+c+" invalid settings"));gravar();aplicar()}else ok(_("Definições do sistema em ordem","System settings OK"));
+ if(RC.n){RC.n=0;fx(_("Recuperei os seus dados a partir da cópia de segurança","Recovered your data from the backup"))}
+ try{localStorage.setItem("jt","1");localStorage.removeItem("jt");const e=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;
+  if(e&&e.quota&&e.usage/e.quota>.8){const F=getF();if(F.length>4){setF(F.slice(4));fx(_("Libertei espaço: apaguei as 4 fotos mais antigas","Freed space: removed the 4 oldest photos"))}else al(_("Armazenamento quase cheio","Storage almost full"))}else ok(_("Armazenamento com espaço livre","Storage has free space"))}
+ catch(x){const F=getF();if(F.length){setF(F.slice(2));fx(_("Armazenamento cheio: apaguei fotos antigas","Storage full: removed old photos"))}else al(_("Armazenamento cheio","Storage full"))}
+ try{if(navigator.getBattery){const b=await navigator.getBattery(),n=Math.round(b.level*100);
+  if(n<=20&&!b.charging&&!S.poup){S.poup=true;S.pa=1;gravar();aplicarBr();fx(_("Bateria em "+n+"%: ativei a poupança de bateria","Battery at "+n+"%: battery saver on"))}
+  else if(S.pa&&(b.charging||n>=60)){S.poup=false;S.pa=0;gravar();aplicarBr();fx(_("Bateria recuperada: desliguei a poupança","Battery recovered: saver turned off"))}else ok(_("Bateria: "+n+"%","Battery: "+n+"%"))}}catch(x){}
+ navigator.onLine?ok(_("Ligação à internet activa","Internet connection active")):al(_("Sem internet: algumas aplicações ficam limitadas","No internet: some apps are limited"));
+ try{if(navigator.permissions)for(const [k,n] of [["camera",_("Câmara","Camera")],["microphone",_("Microfone","Microphone")],["geolocation",_("Localização","Location")]]){try{const q=await navigator.permissions.query({name:k});if(q.state=="denied")al(n+_(" bloqueada: permita nas definições do navegador"," blocked: allow it in the browser settings"))}catch(e){}}}catch(x){}
+ try{localStorage.setItem("josbk",JSON.stringify(S))}catch(x){}ok(_("Cópia de segurança actualizada","Backup updated"));
+ JC.res=R;return R}
+const lista=R=>grp(R.map(([k,t])=>`<div class="row"><span style="flex:1">${esc(t)}</span><b style="opacity:1">${k=="ok"?"✅":k=="fx"?"🔧":"⚠️"}</b></div>`));
+PT.ia={t:()=>_("Assistência inteligente","Smart assistance"),f(c){c.innerHTML=grp([R2(_("Corrigir problemas automaticamente","Fix problems automatically"),SW("ia",S.ia!==false))])+`<button class="b" id="dv" style="width:100%;background:var(--ac);color:#fff">🤖 ${_("Verificar agora","Check now")}</button><div id="dr">${JC.res.length?lista(JC.res):""}</div><p style="opacity:.65;margin:8px 4px;font-size:3.7vw">${_("O J-CORE vigia o sistema e corrige sozinho: definições inválidas, dados corrompidos (restaura a cópia de segurança), armazenamento cheio, bateria fraca, lanterna esquecida ligada e erros das aplicações. Tudo fica registado em Avisos.","J-CORE watches the system and fixes things on its own: invalid settings, corrupted data (restores the backup), full storage, low battery, forgotten flashlight and app errors. Everything is logged in Alerts.")}</p>`;tg(c);
+ $("#dv").onclick=async()=>{$("#dv").textContent="🤖 …";const R=await diag(1);if($("#dr")){$("#dr").innerHTML=lista(R);$("#dv").textContent="🤖 "+_("Verificar agora","Check now")}}}};
+const ass1=APPS.ass.f;APPS.ass.f=function(c){ass1(c);const o=$("#ae").onclick;$("#ae").onclick=async()=>{const v=$("#aq").value.trim();
+ if(/verific|diagn|corrig|check|scan|sa[uú]de/i.test(v)){$("#aq").value="";const say=(w,t)=>$("#al").insertAdjacentHTML("beforeend",`<div class="lin" style="${w?"":"justify-content:flex-end;background:var(--ac);color:#fff"}"><span style="white-space:pre-line">${esc(t)}</span></div>`);say(0,v);say(1,_("A verificar o sistema…","Checking the system…"));const R=await diag(1);say(1,R.map(([k,t])=>(k=="ok"?"✅ ":k=="fx"?"🔧 ":"⚠️ ")+t).join("\n"));return}o()}};
+let ue=0;addEventListener("error",e=>{if(S.ia===false||Date.now()-ue<10000)return;ue=Date.now();log("J-CORE: recuperei de um erro ("+String(e.message).slice(0,40)+")");const a=$("#app");if(a.classList.contains("on")){sub=0;if(fim)fim();fim=null;a.classList.remove("on");$("#tel").classList.remove("inapp");a.style.opacity=0}toast(_("Detectei um erro e recuperei o sistema","I detected an error and recovered the system"))});
+addEventListener("online",()=>{if(S.ia!==false)toast(_("Ligação à internet restabelecida","Internet connection restored"))});addEventListener("offline",()=>{if(S.ia!==false)toast(_("Sem internet: avisei as aplicações que precisam dela","No internet: apps that need it were notified"))});
+setTimeout(()=>{if(S.ia!==false)diag()},7000);setInterval(()=>{if(S.ia!==false)diag()},60000);
+aplicar();
+</script>
+</body>
+</html>
