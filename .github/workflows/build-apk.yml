@@ -1,26 +1,38 @@
-name: J-PHONE APK Builder
+
+name: J-PHONE ULTRA 2027 APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Preparar Android
+      - name: Obter projecto
         uses: actions/checkout@v4
 
-      - name: Instalar Java
+      - name: Instalar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Preparar Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Verificar projecto
-        run: |
-          echo "J-PHONE ULTRA 2027"
-          echo "J-OS - J-CORE"
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Construir APK
+        run: gradle assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: J-PHONE-ULTRA-2027
+          path: app/build/outputs/apk/debug/app-debug.apk
